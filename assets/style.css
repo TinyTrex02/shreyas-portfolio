@@ -78,3 +78,5 @@ a{color:var(--ink)} a:hover{color:var(--blue)}
 .collage:hover img.base{transform:none}
 .cv{display:grid;grid-template-columns:20px 1fr;gap:0 6px;line-height:1.5}
 .cv .when{color:var(--muted);white-space:nowrap}
+.card{cursor:pointer}
+.card a{cursor:pointer}

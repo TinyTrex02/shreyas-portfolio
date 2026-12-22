@@ -17,6 +17,22 @@
 <p class="typed" style="margin:0;font-size:18px;max-width:640px">Snapshots from my life and the cool things I’ve done along the way. Flip any of them to read what’s written on the back.</p>
 </header>
 <div class="pgrid">
+<article class="card" style="transform:rotate(-1.5deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:var(--tape);transform:rotate(3deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<div class="collage photo" style="width:100%;aspect-ratio:1/1;background:#2E3A39"><img src="images/poster-wall.jpg" alt="A batch of finished posters taped up on a wall" loading="lazy" style="left:3%;top:4%;width:62%;height:40%;--r:-4deg;transform:rotate(-4deg);z-index:1"><img src="images/poster-cr7.jpg" alt="Custom football posters laid out on the floor" loading="lazy" style="left:62%;top:6%;width:34%;height:56%;--r:5deg;transform:rotate(5deg);z-index:2"><img src="images/poster-spread.jpg" alt="Anime, music and football posters spread out" loading="lazy" style="left:4%;top:46%;width:56%;height:38%;--r:3deg;transform:rotate(3deg);z-index:2"><img src="images/poster-pile.jpg" alt="A pile of freshly printed posters" loading="lazy" style="left:36%;top:58%;width:58%;height:34%;--r:-3deg;transform:rotate(-3deg);z-index:3"><span class="sticker" style="left:5%;top:87%;background:var(--yellow)">DM FOR POSTERS</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--marker);font-size:22px">the poster shop</span><button type="button" class="flip" aria-label="Flip the poster shop polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">The poster shop</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">My first real business, at 15. Footballers, anime, musicians, cars: you DM’d me what you wanted on your wall, I designed it, printed it, and the next batch went out. Posters and parties made my first ₹1 lakh.</p>
+<span style="align-self:flex-start;font-family:var(--marker);font-size:24px;color:var(--blue);border-bottom:3px solid var(--hot)">₹1 lakh at 15</span>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
 <article class="card" style="transform:rotate(-2.5deg)">
 <span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:var(--tape);transform:rotate(5.0deg)"></span>
 <div class="card-inner">
@@ -90,13 +106,18 @@
 document.querySelectorAll('.card').forEach(card => {
   const [front, back] = card.querySelectorAll('.face');
   const [fBtn, bBtn] = card.querySelectorAll('.flip');
-  const set = (flipped) => {
-    card.classList.toggle('flipped', flipped);
-    front.setAttribute('aria-hidden', flipped); back.setAttribute('aria-hidden', !flipped);
-    fBtn.tabIndex = flipped ? -1 : 0; bBtn.tabIndex = flipped ? 0 : -1;
-    (flipped ? bBtn : fBtn).focus({preventScroll:true});
+  let flipped = false;
+  const set = (f, focus) => {
+    flipped = f;
+    card.classList.toggle('flipped', f);
+    front.setAttribute('aria-hidden', f); back.setAttribute('aria-hidden', !f);
+    fBtn.tabIndex = f ? -1 : 0; bBtn.tabIndex = f ? 0 : -1;
+    if (focus) (f ? bBtn : fBtn).focus({preventScroll:true});
   };
-  fBtn.onclick = () => set(true); bBtn.onclick = () => set(false);
+  fBtn.addEventListener('click', e => { e.stopPropagation(); set(true, true); });
+  bBtn.addEventListener('click', e => { e.stopPropagation(); set(false, true); });
+  // a tap anywhere on the polaroid flips it (links inside still open)
+  card.addEventListener('click', e => { if (e.target.closest('a, button')) return; set(!flipped, false); });
 });
 </script>
 </body>
