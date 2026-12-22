@@ -98,10 +98,6 @@ section[id]{scroll-margin-top:24px}
   <div id="mq" class="mstate">
     <div class="typed mtags"><span id="round"></span><span id="tag"></span></div>
     <h2 id="q" class="mq-title"></h2>
-    <div id="odds" style="display:flex;flex-direction:column;gap:6px">
-      <div class="typed" style="display:flex;justify-content:space-between;font-size:14px"><span id="yesl"></span><span id="nol"></span></div>
-      <div class="bar" aria-hidden="true"><div id="yesbar"></div></div>
-    </div>
     <div id="buttons" class="mbuttons">
       <button type="button" class="buy" id="buyYes" style="background:var(--blue);color:#fff"></button>
       <button type="button" class="buy" id="buyNo" style="background:var(--hot);color:var(--ink)"></button>
@@ -507,10 +503,8 @@ function render() {
   show($('mend'), false); show($('mq'), true); $('play').classList.remove('ended');
   $('round').textContent = `MARKET ${i + 1} OF ${R.length}`;
   $('tag').textContent = r.tag; $('q').textContent = r.q;
-  $('yesl').textContent = `YES ${r.p}¢`; $('nol').textContent = `NO ${100 - r.p}¢`;
-  $('yesbar').style.width = r.p + '%';
   $('buyYes').textContent = `BUY YES · ${r.p}¢`; $('buyNo').textContent = `BUY NO · ${100 - r.p}¢`;
-  show($('odds'), true); show($('buttons'), true); show($('result'), false);
+  show($('buttons'), true); show($('result'), false);
 }
 function buy(side) {
   const r = R[i];
