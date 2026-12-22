@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" style="scroll-behavior:smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My life in polaroids · Shreyas Ishaque</title>
+<meta name="description" content="Shreyas Ishaque: quant trader, founder of Bangalore Thrifts, and writer on prediction-market maths.">
+<meta property="og:title" content="Shreyas Ishaque">
+<meta property="og:description" content="Sold ice cream at 14. Built South India’s biggest thrift store. Quant trader at hedge funds. Now running my own book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Special+Elite&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  #curve{stroke-dasharray:4000;stroke-dashoffset:4000}#curve.go{animation:draw 2.2s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .ptlabel{width:104px;font-size:14px;line-height:17px}
+  #guy{position:absolute;left:0;top:0;width:48px;height:65px;pointer-events:none;z-index:3;will-change:transform}
+  #guy .body{transform-origin:50% 100%;transition:transform .12s}
+  #guy.squash .body{transform:scale(1.2,.78)}
+  #guy.lean .body{transform:rotate(-14deg)}
+  #guy.brace .body{transform:scale(1.28,.62);transition:transform .22s cubic-bezier(.3,.7,.4,1)}
+  #guy.stretch .body{transform:scale(.82,1.22)}
+  @media (prefers-reduced-motion: reduce){#curve{stroke-dasharray:none;stroke-dashoffset:0}}
+
+section[id]{scroll-margin-top:24px}
+.market{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:#E1D9C8;padding:clamp(20px,3vw,40px);border:2px solid rgba(17,17,17,.12)}
+.market-copy{display:flex;flex-direction:column;gap:16px}
+.market-game{position:relative;padding-top:62px}
+.market-bal{position:absolute;right:-10px;top:0;z-index:2;background:var(--ink);color:var(--paper);padding:12px 16px;display:flex;flex-direction:column;gap:2px;transform:rotate(2deg);box-shadow:4px 4px 0 rgba(0,0,0,.15)}
+.market-game #buttons{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
+.market-game .buy{font-size:clamp(14px,1.3vw,18px);padding:clamp(12px,1.4vw,18px)}
+#round,#tag{white-space:nowrap}
+.mcard{display:flex;flex-direction:column;padding:clamp(22px,2.6vw,34px)}
+.mcard.ended{background:var(--yellow)}
+.mcard #mend{justify-content:center;gap:20px}
+.mstate{display:flex;flex-direction:column;gap:18px;flex:1}
+.mstate[hidden],.mresult[hidden],#odds[hidden],.mbuttons[hidden]{display:none!important}
+.mtags{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.mq-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(20px,1.9vw,27px);line-height:1.15}
+.mbuttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:auto}
+.mresult{display:flex;flex-direction:column;gap:14px;border-top:2px dashed var(--ink);padding-top:16px}
+.mresult .stamp{font-size:17px;padding:4px 10px}
+.reveal-wrap{position:relative}
+.reveal-wrap .mapscroll{transition:filter .9s ease}
+.reveal-wrap.locked .mapscroll{filter:blur(9px) grayscale(.5);pointer-events:none;user-select:none}
+.reveal-cover{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(233,227,214,.55);transition:opacity .7s ease}
+.reveal-wrap:not(.locked) .reveal-cover{opacity:0;pointer-events:none}
+.reveal-cover .buy{padding:14px 22px;font-size:16px}
+@media (max-width:860px){.mcard{min-height:0}}
+@media (max-width:860px){.market{grid-template-columns:1fr}.market-bal{right:0}}
+.jpanel{position:absolute;left:24px;top:8px;width:500px;min-height:0;z-index:4;padding:14px 18px;box-shadow:4px 4px 0 var(--ink)}
+.jpanel h2{font-size:18px}
+.jpanel p{font-size:14px;line-height:1.5}</style>
+</head>
+<body>
+<div class="wrap" style="gap:40px">
+<div class="backbar"><a href="index.html" class="marker-link">← back</a></div>
+<section id="my-life" style="display:flex;flex-direction:column;gap:40px;scroll-margin-top:24px">
+
+<header style="display:flex;flex-direction:column;gap:12px">
+<h1 class="label" style="font-size:clamp(28px,4vw,36px);background:var(--hot);transform:rotate(-1.5deg)">MY LIFE IN POLAROIDS</h1>
+<p class="typed" style="margin:0;font-size:18px;max-width:640px">Snapshots from my life and the things I’ve done along the way. Flip any of them to see what’s written on the back.</p>
+</header>
+<div class="pgrid">
+<article class="card" style="transform:rotate(-1deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:var(--tape);transform:rotate(2deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<div class="collage photo" style="width:100%;aspect-ratio:1/1;background:#1B1B1B"><img src="images/gym-mirror.jpg" alt="Gym mirror selfie in a green jersey" loading="lazy" style="object-position:center 30%;left:4%;top:4%;width:44%;height:90%;--r:-3deg;transform:rotate(-3deg);z-index:1"><img src="images/gym-lift.jpg" alt="Lift mirror selfie after training" loading="lazy" style="object-position:center 20%;left:52%;top:3%;width:44%;height:48%;--r:4deg;transform:rotate(4deg);z-index:2"><img src="images/gym-bench.jpg" alt="Sitting on a bench in the gym with a stack of plates" loading="lazy" style="object-position:center 30%;left:50%;top:49%;width:46%;height:47%;--r:-3deg;transform:rotate(-3deg);z-index:3"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--display);font-size:18px;letter-spacing:.02em">GYM &amp; OUTDOORS</span><button type="button" class="flip" aria-label="Flip the gym and outdoors polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">Gym, athletics &amp; the outdoors</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">Started with the gym and heavy lifting. Now I’m chasing calisthenics and bodyweight skills, plus rock climbing and endurance challenges. I like finding out where my limits are, then moving them.</p>
+<span style="align-self:flex-start;font-family:var(--marker);font-size:24px;color:var(--blue);border-bottom:3px solid var(--hot)">what’s next?</span>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
+<article class="card" style="transform:rotate(-1.5deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:rgba(43,80,224,.35);transform:rotate(3deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<div class="collage photo" style="width:100%;aspect-ratio:1/1;background:#0F2238"><img src="images/adv-palm.jpg" alt="Tandem skydive in free fall above the Palm Jumeirah, Dubai" loading="lazy" style="left:3%;top:3%;width:48%;height:72%;--r:-4deg;transform:rotate(-4deg);z-index:1"><img src="images/adv-quad.jpg" alt="Quad biking in the desert at sunset" loading="lazy" style="left:50%;top:5%;width:47%;height:46%;--r:4deg;transform:rotate(4deg);z-index:2"><img src="images/adv-sky.jpg" alt="Grinning mid free fall on a tandem skydive" loading="lazy" style="left:45%;top:50%;width:50%;height:38%;--r:-3deg;transform:rotate(-3deg);z-index:3"><span class="sticker" style="left:5%;top:82%;background:var(--hot)">SEND IT</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--display);font-size:18px;letter-spacing:.02em">ADVENTURE SPORTS</span><button type="button" class="flip" aria-label="Flip the adventure sports polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">Adventure sports</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">I love adventure sports. If it’s adrenaline-fuelled, challenging or even a little scary, I’m all in: jumping out of a plane over the Palm in Dubai, tearing across the desert on a quad at sunset, and whatever comes next.</p>
+<span style="align-self:flex-start;font-family:var(--marker);font-size:24px;color:var(--blue);border-bottom:3px solid var(--hot)">free-falling and smiling</span>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
+<article class="card" style="transform:rotate(1.5deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:rgba(255,90,42,.45);transform:rotate(-2deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<div class="collage photo" style="width:100%;aspect-ratio:1/1;background:#CFE3C1"><img src="images/dogs-puppies.jpg" alt="A grid of golden retriever puppies, and Shreyas as a kid holding one" loading="lazy" style="left:3%;top:4%;width:64%;height:64%;--r:-3deg;transform:rotate(-3deg);z-index:1"><img src="images/dogs-monday.jpg" alt="A golden retriever lying in the grass with a red flower on its head" loading="lazy" style="object-position:center 40%;left:64%;top:6%;width:33%;height:44%;--r:5deg;transform:rotate(5deg);z-index:2"><img src="images/dogs-squish.jpg" alt="A golden retriever having its cheeks squished" loading="lazy" style="object-position:center 35%;left:55%;top:52%;width:36%;height:42%;--r:-4deg;transform:rotate(-4deg);z-index:3"><span class="sticker" style="left:5%;top:82%;background:var(--yellow)">GOOD GIRLS ONLY</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--marker);font-size:22px">my favourite people</span><button type="button" class="flip" aria-label="Flip the my favourite people polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">Dogs, obviously</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">Unconditional love, overjoyed every time you walk back in, and always grateful. I often think they’re smarter than we are, and they’re living proof that kindness costs nothing. My dogs have made me a much better human than I’d be without them.</p>
+<span style="align-self:flex-start;font-family:var(--marker);font-size:24px;color:var(--blue);border-bottom:3px solid var(--hot)">dogs &gt; everything</span>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
+<article class="card" style="transform:rotate(-2.5deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:var(--tape);transform:rotate(5.0deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<a href="https://www.instagram.com/bangalorethrifts/" target="_blank" rel="noopener" class="collage photo" style="width:100%;aspect-ratio:1/1" aria-label="Bangalore Thrifts on Instagram"><img src="images/blrt-market.jpg" alt="Bangalore Thrifts racks at a rooftop pop-up" loading="lazy" style="left:4%;top:5%;width:44%;height:58%;--r:-5deg;transform:rotate(-5deg);z-index:1"><img src="images/blrt-stussy.jpg" alt="Stüssy hoodie, Chrome Hearts caps and a National Geographic backpack" loading="lazy" style="object-position:center 35%;left:52%;top:8%;width:44%;height:48%;--r:4deg;transform:rotate(4deg);z-index:1"><img src="images/blrt-varsity.jpg" alt="Vintage varsity jackets and Carhartt trousers" loading="lazy" style="left:26%;top:40%;width:48%;height:55%;--r:-1.5deg;transform:rotate(-1.5deg);z-index:3"><span class="sticker" style="left:4%;top:84%">BANGALORE THRIFTS ↗</span></a>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--marker);font-size:22px">bangalore thrifts ★</span><button type="button" class="flip" aria-label="Flip the bangalore thrifts ★ polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">Bangalore Thrifts (BLRT)</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">Started in 2021 during lockdown. Grew into the biggest thrift store in South India, with customers all over the world.</p>
+<span style="align-self:flex-start;font-family:var(--marker);font-size:24px;color:var(--blue);border-bottom:3px solid var(--hot)">2021–2024</span>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
+<article class="card" style="transform:rotate(1deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:var(--tape);transform:rotate(-3deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<div class="collage photo" style="width:100%;aspect-ratio:1/1;background:#E7D9C9"><img src="images/fits-koi.jpg" alt="A friend walking down a Bengaluru street in a borrowed koi print shirt" loading="lazy" style="object-position:center 45%;left:4%;top:4%;width:46%;height:88%;--r:-4deg;transform:rotate(-4deg);z-index:1"><img src="images/fits-class.jpg" alt="A classmate wearing a borrowed embroidered souvenir jacket in a lecture hall" loading="lazy" style="object-position:center 45%;left:48%;top:14%;width:48%;height:62%;--r:4deg;transform:rotate(4deg);z-index:2"><span class="sticker" style="left:50%;top:84%;background:var(--yellow);white-space:nowrap">NOT RETURNED</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--marker);font-size:22px">borrowed fits</span><button type="button" class="flip" aria-label="Flip the borrowed fits polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">Borrowed fits</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">My friends were always taking clothes from me, for photoshoots or just to wear around university. Half my wardrobe went to class without me, and it was always fun.</p>
+<span style="align-self:flex-start;font-family:var(--marker);font-size:24px;color:var(--blue);border-bottom:3px solid var(--hot)">the campus wardrobe</span>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
+<article class="card" style="transform:rotate(-1deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:rgba(255,90,42,.45);transform:rotate(2deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<div class="photo" style="width:100%;aspect-ratio:1/1"><img src="images/blrt-store.jpg" alt="A sourcing haul: racks of stock inside the Bangalore Thrifts store" loading="lazy"></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--marker);font-size:22px">the sourcing runs</span><button type="button" class="flip" aria-label="Flip the the sourcing runs polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">Where it came from</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">Sourcing relationships across vendors in Delhi who imported goods from all over the world, plus sources in Japan, Thailand and South Korea.</p>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
+<article class="card" style="transform:rotate(1deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:rgba(255,90,42,.45);transform:rotate(-2deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<div class="photo" style="width:100%;aspect-ratio:1/1;position:relative">
+<img src="images/design-pouches-red.jpg" alt="Two red crossbody pouches designed by Shreyas" loading="lazy">
+<img src="images/design-pouch-green.jpg" alt="Olive crossbody pouch designed by Shreyas" loading="lazy" style="position:absolute;right:6%;bottom:6%;width:42%;height:42%;object-fit:cover;border:5px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.3);transform:rotate(5deg)">
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--marker);font-size:22px">my designs</span><button type="button" class="flip" aria-label="Flip the my designs polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">My designs</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">Not everything was thrifted. I also designed and recreated pieces from scratch, reworking older materials into something new. That was the whole point of the sustainable brand we built.</p>
+<span style="align-self:flex-start;font-family:var(--marker);font-size:24px;color:var(--blue);border-bottom:3px solid var(--hot)">designed by me</span>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
+<article class="card" style="transform:rotate(-1.5deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:var(--tape);transform:rotate(3deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<div class="collage photo" style="width:100%;aspect-ratio:1/1;background:#2E3A39"><img src="images/poster-wall.jpg" alt="A batch of finished posters taped up on a wall" loading="lazy" style="left:3%;top:4%;width:62%;height:40%;--r:-4deg;transform:rotate(-4deg);z-index:1"><img src="images/poster-cr7.jpg" alt="Custom football posters laid out on the floor" loading="lazy" style="left:62%;top:6%;width:34%;height:56%;--r:5deg;transform:rotate(5deg);z-index:2"><img src="images/poster-spread.jpg" alt="Anime, music and football posters spread out" loading="lazy" style="left:4%;top:46%;width:56%;height:38%;--r:3deg;transform:rotate(3deg);z-index:2"><img src="images/poster-pile.jpg" alt="A pile of freshly printed posters" loading="lazy" style="left:36%;top:58%;width:58%;height:34%;--r:-3deg;transform:rotate(-3deg);z-index:3"><span class="sticker" style="left:5%;top:87%;background:var(--yellow)">DM FOR POSTERS</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--marker);font-size:22px">the poster shop</span><button type="button" class="flip" aria-label="Flip the poster shop polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">The poster shop</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">School-days hustle. Footballers, anime, musicians, cars: you DM’d me what you wanted on your wall, I designed and printed it. The first time my pockets held more than pocket money, and it was a lot of fun.</p>
+<span style="align-self:flex-start;font-family:var(--marker);font-size:24px;color:var(--blue);border-bottom:3px solid var(--hot)">pocket money, upgraded</span>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
+<article class="card" style="transform:rotate(2deg)">
+<span class="tape" aria-hidden="true" style="top:-12px;left:50%;margin-left:-55px;background:rgba(43,80,224,.35);transform:rotate(-3deg)"></span>
+<div class="card-inner">
+<div class="face front">
+<div class="collage photo" style="width:100%;aspect-ratio:1/1;background:#F4EFE4"><img src="images/art-wanted.jpg" alt="Four framed pencil drawings: One Piece wanted posters and Naruto portraits, signed Shreyas" loading="lazy" style="left:3%;top:3%;width:50%;height:58%;--r:-3deg;transform:rotate(-3deg);z-index:2"><img src="images/art-sketch.jpg" alt="Pencil sketch of an anime character lifting a cracked mask" loading="lazy" style="left:55%;top:4%;width:40%;height:52%;--r:4deg;transform:rotate(4deg);z-index:1"><img src="images/art-bleach.jpg" alt="Marker drawing of two Bleach characters facing off" loading="lazy" style="left:8%;top:58%;width:48%;height:34%;--r:3deg;transform:rotate(3deg);z-index:3"><img src="images/art-markers.jpg" alt="A case full of Ohuhu art markers" loading="lazy" style="object-position:center 40%;left:58%;top:52%;width:36%;height:42%;--r:-4deg;transform:rotate(-4deg);z-index:3"><span class="sticker" style="left:50%;top:5%;background:var(--blue);color:#fff;z-index:6">SKETCHBOOK</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-family:var(--marker);font-size:22px">the sketchbook</span><button type="button" class="flip" aria-label="Flip the sketchbook polaroid">FLIP ↻</button></div>
+</div>
+<div class="face back" aria-hidden="true">
+<span class="typed" style="font-size:13px;color:var(--muted)">on the back, in pen:</span>
+<h2 style="margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.15">Always the artistic kid</h2>
+<p class="typed" style="margin:0;font-size:17px;line-height:1.55">I loved drawing and sketching as a kid. My room was usually covered in sketches, sceneries, paintings and drawings, and the markers were never far away.</p>
+<span style="align-self:flex-start;font-family:var(--marker);font-size:24px;color:var(--blue);border-bottom:3px solid var(--hot)">pencil, markers, paint</span>
+<button type="button" class="flip" style="margin-top:auto;align-self:flex-end;background:#fff" tabindex="-1">FLIP BACK ↻</button>
+</div>
+</div>
+</article>
+</div>
+
+</section>
+<footer class="footer">© Shreyas Ishaque · made in Bangalore, Bath &amp; Bandra, mainly on my bed</footer>
+</div>
+<script>
+(() => {
+document.querySelectorAll('.card').forEach(card => {
+  const [front, back] = card.querySelectorAll('.face');
+  const [fBtn, bBtn] = card.querySelectorAll('.flip');
+  let flipped = false;
+  const set = (f, focus) => {
+    flipped = f;
+    card.classList.toggle('flipped', f);
+    front.setAttribute('aria-hidden', f); back.setAttribute('aria-hidden', !f);
+    fBtn.tabIndex = f ? -1 : 0; bBtn.tabIndex = f ? 0 : -1;
+    if (focus) (f ? bBtn : fBtn).focus({preventScroll:true});
+  };
+  fBtn.addEventListener('click', e => { e.stopPropagation(); set(true, true); });
+  bBtn.addEventListener('click', e => { e.stopPropagation(); set(false, true); });
+  // a tap anywhere on the polaroid flips it (links inside still open)
+  card.addEventListener('click', e => { if (e.target.closest('a, button')) return; set(!flipped, false); });
+});
+})();
+</script>
+</body>
+</html>
