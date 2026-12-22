@@ -24,6 +24,15 @@
   @media (prefers-reduced-motion: reduce){#curve{stroke-dasharray:none;stroke-dashoffset:0}}
 
 section[id]{scroll-margin-top:24px}
+.market{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;background:#E1D9C8;padding:clamp(20px,3vw,40px);border:2px solid rgba(17,17,17,.12)}
+.market-copy{display:flex;flex-direction:column;gap:16px}
+.market-game{position:relative;padding-top:62px}
+.market-bal{position:absolute;right:-10px;top:0;z-index:2;background:var(--ink);color:var(--paper);padding:12px 16px;display:flex;flex-direction:column;gap:2px;transform:rotate(2deg);box-shadow:4px 4px 0 rgba(0,0,0,.15)}
+.market-game #buttons{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
+.market-game .buy{font-size:clamp(14px,1.3vw,18px);padding:clamp(12px,1.4vw,18px)}
+#round,#tag{white-space:nowrap}
+#play > div:first-child{flex-wrap:wrap;row-gap:4px}
+@media (max-width:860px){.market{grid-template-columns:1fr}.market-bal{right:0}}
 .jpanel{position:absolute;left:24px;top:8px;width:500px;min-height:0;z-index:4;padding:14px 18px;box-shadow:4px 4px 0 var(--ink)}
 .jpanel h2{font-size:18px}
 .jpanel p{font-size:14px;line-height:1.5}</style>
@@ -93,24 +102,18 @@ section[id]{scroll-margin-top:24px}
 
 </section>
 
-<section id="market" style="display:flex;flex-direction:column;gap:28px;width:100%;scroll-margin-top:24px">
-
-
-<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
-  <div style="display:flex;flex-direction:column;gap:10px">
-    <h1 class="label" style="font-size:clamp(28px,4vw,36px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">PLAY THE MARKET</h1>
-    <p class="typed" style="margin:0;font-size:19px;max-width:720px">My life, as a prediction market. There are six markets, each one a question about a chapter of my story.</p>
-    <p class="typed" style="margin:0;font-size:16px;max-width:720px;line-height:1.65"><b>How it works:</b> you start with $100 of play money. On each market, bet $10 on YES or NO at the price shown. The price is the market’s odds, so the cheaper side pays more if you’re right. Then the market resolves into what actually happened. See how much you finish with.</p>
+<section id="market" class="market" style="scroll-margin-top:24px">
+  <div class="market-copy">
+    <h2 class="label" style="font-size:clamp(28px,4vw,36px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">GAMBLE WITH MY LIFE</h2>
+    <p class="typed" style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.55">Take bets on my life. Each card is a prediction market on a real moment from my story, and you decide whether it happened.</p>
+    <p class="typed" style="margin:0;font-size:15px;line-height:1.65"><b>How it works:</b> you start with $100 of play money and bet $10 on each of six markets. Buy <b>YES</b> if you think it happened, <b>NO</b> if you think it didn’t. The price is the market’s odds: YES at 35¢ means a 35% chance. The less likely side pays more, so a 35¢ YES that comes true turns your $10 into about $28.57. After every bet the market resolves, and you read what really happened. See how much you finish with.</p>
+    <p class="footer" style="margin:0">Play money only. Odds are for fun; fund figures are approximate.</p>
   </div>
-  <div style="background:var(--ink);color:var(--paper);padding:14px 18px;display:flex;flex-direction:column;gap:2px;transform:rotate(2deg)">
-    <span class="typed" style="font-size:12px">YOUR BALANCE</span>
-    <span id="bal" style="font-family:var(--display);font-size:clamp(26px,3vw,36px)">$100.00</span>
-  </div>
-</header>
-
-<section id="play" class="box" aria-live="polite" style="padding:clamp(20px,4vw,44px);display:flex;flex-direction:column;gap:22px">
+  <div class="market-game">
+    <div class="market-bal"><span class="typed" style="font-size:12px">YOUR BALANCE</span><span id="bal" style="font-family:var(--display);font-size:clamp(24px,2.4vw,34px)">$100.00</span></div>
+    <section id="play" class="box" aria-live="polite" style="padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:22px">
   <div class="typed" style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span id="round"></span><span id="tag"></span></div>
-  <h2 id="q" style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(22px,3.2vw,38px);line-height:1.15"></h2>
+  <h2 id="q" style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(20px,1.9vw,28px);line-height:1.15"></h2>
   <div style="display:flex;flex-direction:column;gap:6px">
     <div class="typed" style="display:flex;justify-content:space-between;font-size:14px"><span id="yesl"></span><span id="nol"></span></div>
     <div class="bar" aria-hidden="true"><div id="yesbar"></div></div>
@@ -129,19 +132,16 @@ section[id]{scroll-margin-top:24px}
     <button type="button" class="btn" id="next" style="align-self:flex-start"></button>
   </div>
 </section>
-
-<section id="end" hidden class="box" style="background:var(--yellow);padding:36px;flex-direction:column;gap:18px">
+    <section id="end" hidden class="box" style="background:var(--yellow);padding:36px;flex-direction:column;gap:18px">
   <span class="typed" style="font-size:14px">ALL MARKETS SETTLED</span>
-  <h2 id="final" style="margin:0;font-family:var(--display);font-weight:400;font-size:40px"></h2>
+  <h2 id="final" style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,2.4vw,34px)"></h2>
   <p id="verdict" class="typed" style="margin:0;font-size:18px"></p>
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
     <button type="button" class="btn" id="again">PLAY AGAIN</button>
     <a href="#journey" class="marker-link">see my journey →</a>
   </div>
 </section>
-
-<p class="footer" style="margin:0">Play money only. Odds are for fun; fund figures are approximate.</p>
-
+  </div>
 </section>
 
 <section style="display:flex;flex-direction:column;gap:24px">
