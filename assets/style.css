@@ -68,3 +68,9 @@ a{color:var(--ink)} a:hover{color:var(--blue)}
 .flip{min-width:44px;height:44px;border:2px solid var(--ink);background:var(--yellow);font-family:var(--display);font-size:13px;cursor:pointer;padding:0 12px}
 @media (prefers-reduced-motion: reduce){.card-inner{transition:none}}
 
+
+/* bangalore thrifts collage */
+.collage{position:relative;display:block;aspect-ratio:4/3;background:#D8CDB8;overflow:hidden;border:1px solid #111}
+.collage img{position:absolute;object-fit:cover;border:6px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.25);transition:transform .25s}
+.collage:hover img{transform:scale(1.03) rotate(var(--r))}
+.collage .sticker{position:absolute;font-family:var(--display);color:var(--ink);background:var(--hot);padding:6px 10px;font-size:clamp(12px,1.6vw,18px);transform:rotate(-6deg);box-shadow:3px 3px 0 var(--ink);z-index:5}
