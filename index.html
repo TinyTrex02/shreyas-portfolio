@@ -31,7 +31,21 @@ section[id]{scroll-margin-top:24px}
 .market-game #buttons{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
 .market-game .buy{font-size:clamp(14px,1.3vw,18px);padding:clamp(12px,1.4vw,18px)}
 #round,#tag{white-space:nowrap}
-#play > div:first-child{flex-wrap:wrap;row-gap:4px}
+.mcard{display:flex;flex-direction:column;padding:clamp(20px,2.4vw,30px);min-height:540px}
+.mstate{display:flex;flex-direction:column;gap:18px;flex:1}
+.mstate[hidden],.mresult[hidden],#odds[hidden],.mbuttons[hidden]{display:none!important}
+.mtags{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:13px}
+.mq-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(20px,1.9vw,27px);line-height:1.15}
+.mbuttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:auto}
+.mresult{display:flex;flex-direction:column;gap:10px;border-top:2px dashed var(--ink);padding-top:16px;flex:1}
+.mresult .stamp{font-size:17px;padding:4px 10px}
+.reveal-wrap{position:relative}
+.reveal-wrap .mapscroll{transition:filter .9s ease}
+.reveal-wrap.locked .mapscroll{filter:blur(9px) grayscale(.5);pointer-events:none;user-select:none}
+.reveal-cover{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:rgba(233,227,214,.55);transition:opacity .7s ease}
+.reveal-wrap:not(.locked) .reveal-cover{opacity:0;pointer-events:none}
+.reveal-cover .buy{padding:14px 22px;font-size:16px}
+@media (max-width:860px){.mcard{min-height:0}}
 @media (max-width:860px){.market{grid-template-columns:1fr}.market-bal{right:0}}
 .jpanel{position:absolute;left:24px;top:8px;width:500px;min-height:0;z-index:4;padding:14px 18px;box-shadow:4px 4px 0 var(--ink)}
 .jpanel h2{font-size:18px}
@@ -69,12 +83,64 @@ section[id]{scroll-margin-top:24px}
   </div>
 </section>
 
+<section id="market" class="market" style="scroll-margin-top:24px">
+  <div class="market-copy">
+    <h2 class="label" style="font-size:clamp(28px,4vw,36px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">GAMBLE WITH MY LIFE</h2>
+    <p class="typed" style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.55">Take bets on my life. Each card is a prediction market on a real moment from my story, and you decide whether it happened.</p>
+    <p class="typed" style="margin:0;font-size:15px;line-height:1.65"><b>How it works:</b> you start with $100 of play money and bet $10 on each of six markets. Buy <b>YES</b> if you think it happened, <b>NO</b> if you think it didn’t. The price is the market’s odds: YES at 35¢ means a 35% chance. The less likely side pays more, so a 35¢ YES that comes true turns your $10 into about $28.57. After every bet the market resolves, and you read what really happened. See how much you finish with.</p>
+    <p class="footer" style="margin:0">Play money only. Odds are for fun; fund figures are approximate.</p>
+  </div>
+  <div class="market-game">
+    <div class="market-bal"><span class="typed" style="font-size:12px">YOUR BALANCE</span><span id="bal" style="font-family:var(--display);font-size:clamp(24px,2.4vw,34px)">$100.00</span></div>
+    <section id="play" class="box mcard" aria-live="polite">
+  <div id="mq" class="mstate">
+    <div class="typed mtags"><span id="round"></span><span id="tag"></span></div>
+    <h2 id="q" class="mq-title"></h2>
+    <div id="odds" style="display:flex;flex-direction:column;gap:6px">
+      <div class="typed" style="display:flex;justify-content:space-between;font-size:14px"><span id="yesl"></span><span id="nol"></span></div>
+      <div class="bar" aria-hidden="true"><div id="yesbar"></div></div>
+    </div>
+    <div id="buttons" class="mbuttons">
+      <button type="button" class="buy" id="buyYes" style="background:var(--blue);color:#fff"></button>
+      <button type="button" class="buy" id="buyNo" style="background:var(--hot);color:var(--ink)"></button>
+    </div>
+    <div id="result" class="mresult" hidden>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px">
+        <span class="stamp" id="stamp"></span>
+        <span id="pnl" style="font-family:var(--marker);font-size:20px"></span>
+      </div>
+      <h3 id="ct" style="margin:0;font-family:var(--display);font-weight:400;font-size:18px"></h3>
+      <p id="cd" class="typed" style="margin:0;font-size:15px;line-height:1.5"></p>
+      <button type="button" class="btn" id="next" style="align-self:flex-start;margin-top:auto"></button>
+    </div>
+  </div>
+  <div id="mend" class="mstate" hidden>
+    <span class="typed" style="font-size:13px">ALL SIX MARKETS SETTLED</span>
+    <h2 id="final" style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.1"></h2>
+    <p id="verdict" class="typed" style="margin:0;font-size:16px;line-height:1.5"></p>
+    <p class="typed" style="margin:0;font-size:15px;line-height:1.5">You’ve bet on six moments. Now see how the whole thing actually played out.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto">
+      <button type="button" class="buy" id="revealBtn" style="background:var(--yellow);color:var(--ink)">REVEAL WHAT REALLY HAPPENED ↓</button>
+      <button type="button" class="btn btn-ghost" id="again" style="align-self:flex-start">PLAY AGAIN</button>
+    </div>
+  </div>
+</section>
+  </div>
+</section>
+
 <section id="journey" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:24px">
 
 <header style="display:flex;flex-direction:column;gap:8px">
   <h1 class="label" style="font-size:clamp(28px,4vw,36px);background:var(--yellow);transform:rotate(-1deg)">MY JOURNEY, AS AN EQUITY CURVE</h1>
-  <span class="typed" style="font-size:15px;color:var(--muted)">Click any point and the little guy will jump there.</span>
+  <span class="typed" id="jsub" style="font-size:15px;color:var(--muted)">How it all really played out. Click any point and the little guy will jump there.</span>
 </header>
+<div class="reveal-wrap locked" id="revealWrap">
+<div class="reveal-cover" id="revealCover">
+  <span class="typed" style="font-size:14px;letter-spacing:.08em">SEALED UNTIL THE MARKETS SETTLE</span>
+  <span style="font-family:var(--display);font-size:clamp(22px,3vw,34px);line-height:1.1;text-align:center">What really happened?</span>
+  <span class="typed" style="font-size:15px;text-align:center;max-width:440px">Finish the six markets above to unlock my journey, or skip straight to the reveal.</span>
+  <button type="button" class="buy" id="revealSkip" style="background:var(--yellow);color:var(--ink)">REVEAL MY JOURNEY</button>
+</div>
 <div class="mapscroll"><div class="chart" id="chart">
   <div class="panel jpanel" aria-live="polite"><h2 id="jpt"></h2><p id="jpd"></p></div>
   <svg aria-hidden="true" width="1152" height="600" viewBox="0 0 1152 600" style="position:absolute;left:0;top:0;overflow:visible">
@@ -98,50 +164,9 @@ section[id]{scroll-margin-top:24px}
     </g>
   </svg>
 </div></div>
+</div>
 
 
-</section>
-
-<section id="market" class="market" style="scroll-margin-top:24px">
-  <div class="market-copy">
-    <h2 class="label" style="font-size:clamp(28px,4vw,36px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">GAMBLE WITH MY LIFE</h2>
-    <p class="typed" style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.55">Take bets on my life. Each card is a prediction market on a real moment from my story, and you decide whether it happened.</p>
-    <p class="typed" style="margin:0;font-size:15px;line-height:1.65"><b>How it works:</b> you start with $100 of play money and bet $10 on each of six markets. Buy <b>YES</b> if you think it happened, <b>NO</b> if you think it didn’t. The price is the market’s odds: YES at 35¢ means a 35% chance. The less likely side pays more, so a 35¢ YES that comes true turns your $10 into about $28.57. After every bet the market resolves, and you read what really happened. See how much you finish with.</p>
-    <p class="footer" style="margin:0">Play money only. Odds are for fun; fund figures are approximate.</p>
-  </div>
-  <div class="market-game">
-    <div class="market-bal"><span class="typed" style="font-size:12px">YOUR BALANCE</span><span id="bal" style="font-family:var(--display);font-size:clamp(24px,2.4vw,34px)">$100.00</span></div>
-    <section id="play" class="box" aria-live="polite" style="padding:clamp(20px,2.4vw,32px);display:flex;flex-direction:column;gap:22px">
-  <div class="typed" style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span id="round"></span><span id="tag"></span></div>
-  <h2 id="q" style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(20px,1.9vw,28px);line-height:1.15"></h2>
-  <div style="display:flex;flex-direction:column;gap:6px">
-    <div class="typed" style="display:flex;justify-content:space-between;font-size:14px"><span id="yesl"></span><span id="nol"></span></div>
-    <div class="bar" aria-hidden="true"><div id="yesbar"></div></div>
-  </div>
-  <div id="buttons" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
-    <button type="button" class="buy" id="buyYes" style="background:var(--blue);color:#fff"></button>
-    <button type="button" class="buy" id="buyNo" style="background:var(--hot);color:var(--ink)"></button>
-  </div>
-  <div id="result" hidden style="flex-direction:column;gap:16px;border-top:2px dashed var(--ink);padding-top:20px">
-    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
-      <span class="stamp" id="stamp"></span>
-      <span id="pnl" style="font-family:var(--marker);font-size:24px"></span>
-    </div>
-    <h3 id="ct" style="margin:0;font-family:var(--display);font-weight:400;font-size:22px"></h3>
-    <p id="cd" class="typed" style="margin:0;font-size:17px"></p>
-    <button type="button" class="btn" id="next" style="align-self:flex-start"></button>
-  </div>
-</section>
-    <section id="end" hidden class="box" style="background:var(--yellow);padding:36px;flex-direction:column;gap:18px">
-  <span class="typed" style="font-size:14px">ALL MARKETS SETTLED</span>
-  <h2 id="final" style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,2.4vw,34px)"></h2>
-  <p id="verdict" class="typed" style="margin:0;font-size:18px"></p>
-  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-    <button type="button" class="btn" id="again">PLAY AGAIN</button>
-    <a href="#journey" class="marker-link">see my journey →</a>
-  </div>
-</section>
-  </div>
 </section>
 
 <section style="display:flex;flex-direction:column;gap:24px">
@@ -442,7 +467,17 @@ async function go(i, stepwise = false) {
 
 // start at the beginning and hop up to now once the curve has drawn
 at = 0; place(P[0].x, P[0].y, false); show(0);
-new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { ob.disconnect(); setTimeout(() => go(P.length - 1, true), reduce ? 0 : 1600); document.getElementById('curve').classList.add('go'); } }, {threshold: .35}).observe(chart);
+let started = false;
+const wrapEl = document.getElementById('revealWrap'), cover = document.getElementById('revealCover');
+window.revealJourney = (scroll) => {
+  if (scroll) document.getElementById('journey').scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'});
+  if (started) return; started = true;
+  wrapEl.classList.remove('locked');
+  setTimeout(() => { cover.hidden = true; }, reduce ? 0 : 700);
+  document.getElementById('curve').classList.add('go');
+  setTimeout(() => go(P.length - 1, true), reduce ? 0 : 1800);
+};
+document.getElementById('revealSkip').addEventListener('click', () => window.revealJourney(false));
 })();
 </script>
 <script>
@@ -458,47 +493,46 @@ const R = [
 const $ = (id) => document.getElementById(id);
 const money = (v) => (v < 0 ? '−$' : '$') + Math.abs(v).toFixed(2);
 let i = 0, bal = 100;
-
-function show() {
-  if (i >= R.length) return end();
+const show = (el, on) => { el.hidden = !on; };
+function render() {
+  $('bal').textContent = money(bal);
+  if (i >= R.length) {
+    show($('mq'), false); show($('mend'), true);
+    $('final').textContent = 'You finished with ' + money(bal);
+    $('verdict').textContent = bal > 150 ? 'You backed the long shots, and the long shots kept paying.'
+      : bal >= 100 ? 'In the green. A decent read on an unlikely path.'
+      : 'In the red. Most people underprice the kid with the ice cream cart.';
+    return;
+  }
   const r = R[i];
-  $('play').hidden = false; $('end').hidden = true; $('end').style.display = 'none';
+  show($('mend'), false); show($('mq'), true);
   $('round').textContent = `MARKET ${i + 1} OF ${R.length}`;
   $('tag').textContent = r.tag; $('q').textContent = r.q;
   $('yesl').textContent = `YES ${r.p}¢`; $('nol').textContent = `NO ${100 - r.p}¢`;
   $('yesbar').style.width = r.p + '%';
   $('buyYes').textContent = `BUY YES · ${r.p}¢`; $('buyNo').textContent = `BUY NO · ${100 - r.p}¢`;
-  $('buttons').style.display = 'grid'; $('result').hidden = true; $('result').style.display = 'none';
-  $('bal').textContent = money(bal);
+  show($('odds'), true); show($('buttons'), true); show($('result'), false);
 }
 function buy(side) {
   const r = R[i];
   const price = side === 'YES' ? r.p : 100 - r.p;
   const d = side === r.res ? 10 * (100 - price) / price : -10;
   bal += d;
-  $('buttons').style.display = 'none';
-  $('result').hidden = false; $('result').style.display = 'flex';
+  show($('odds'), false); show($('buttons'), false); show($('result'), true);
   $('stamp').textContent = 'RESOLVED ' + r.res;
   $('pnl').textContent = `You bought ${side}: ${d >= 0 ? '+' : ''}${money(d)}`;
   $('pnl').style.color = d >= 0 ? '#1E7A3A' : '#B8360E';
   $('ct').textContent = r.t; $('cd').textContent = r.c;
   $('next').textContent = i === R.length - 1 ? 'SETTLE UP →' : 'NEXT MARKET →';
   $('bal').textContent = money(bal);
-  $('next').focus();
-}
-function end() {
-  $('play').hidden = true; $('end').hidden = false; $('end').style.display = 'flex';
-  $('final').textContent = 'You finished with ' + money(bal);
-  $('verdict').textContent = bal > 150 ? 'You backed the long shots, and the long shots kept paying.'
-    : bal >= 100 ? 'In the green. A decent read on an unlikely path.'
-    : 'In the red. Most people underprice the kid with the ice cream cart.';
-  $('bal').textContent = money(bal);
+  $('next').focus({preventScroll: true});
 }
 $('buyYes').onclick = () => buy('YES');
 $('buyNo').onclick = () => buy('NO');
-$('next').onclick = () => { i++; show(); };
-$('again').onclick = () => { i = 0; bal = 100; show(); };
-show();
+$('next').onclick = () => { i++; render(); if (i >= R.length) $('revealBtn').focus({preventScroll: true}); };
+$('again').onclick = () => { i = 0; bal = 100; render(); };
+$('revealBtn').onclick = () => window.revealJourney && window.revealJourney(true);
+render();
 })();
 </script>
 <script>
