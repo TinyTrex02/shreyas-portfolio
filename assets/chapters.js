@@ -3,8 +3,8 @@
 window.CHAPTERS = [
   { key: 'ice',      year: 'age 14', label: 'ice cream',          y: 455, t: 'Age 14 · The ice cream counter', d: 'My first job selling anything: ice cream at a local grocery store.' },
   { key: 'posters',  year: 'age 15', label: 'parties &amp; posters', y: 430, t: 'Age 15 to 18 · Parties, events and posters', d: 'Hosted parties and events, and designed and sold custom posters to order. Made my first ₹1 lakh at 15.' },
-  { key: 'tenth',    year: 'age 16', label: '10th grade',          y: 400, t: 'Age 16 · Finished 10th grade', d: 'Finished 10th grade with 90%+, alongside the parties and poster orders.' },
-  { key: 'twelfth',  year: 'age 18', label: '12th grade',          y: 365, t: 'Age 18 · Finished 12th grade', d: 'Finished 12th grade with 97%.' },
+  { key: 'tenth',    year: 'age 16', label: '10th grade',          y: 400, t: 'Age 16 · Finished 10th grade', d: 'Finished 10th grade with 95%+, alongside the parties and poster orders.' },
+  { key: 'twelfth',  year: 'age 18', label: '12th grade',          y: 365, t: 'Age 18 · Finished 12th grade', d: 'Finished 12th grade with 95%+.' },
   { key: 'blrt',     year: '2021',   label: 'Bangalore Thrifts',   y: 300, t: '2021 to 2023 · Bangalore Thrifts (BLRT)', d: 'Started during COVID and grew into the biggest thrift store in South India: vintage jackets and clothing sourced from Japan, Thailand and South Korea, 3,000+ customers worldwide, 25K+ Instagram followers and seven-figure (INR) revenue. I handled most of the sales myself.' },
   { key: 'brands',   year: '2022',   label: 'brands scaled',       y: 250, t: '2022 · Scaling, mine and others', d: 'Advised Assortments 2.0 and other Indian thrift and D2C pages on branding, customer acquisition and social growth, reaching 150K+ followers combined.' },
   { key: 'christ',   year: '2023',   label: 'BSc + KPMG',          y: 280, t: '2021 to 2024 · Christ University and KPMG', d: 'BSc in Economics, Mathematics and Statistics in Bangalore. In 2023 the store’s run ended, and I interned at KPMG on industrial-development research for the West Bengal government.' },
