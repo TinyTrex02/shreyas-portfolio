@@ -23,7 +23,10 @@
   #guy.stretch .body{transform:scale(.82,1.22)}
   @media (prefers-reduced-motion: reduce){#curve{stroke-dasharray:none;stroke-dashoffset:0}}
 
-section[id]{scroll-margin-top:24px}</style>
+section[id]{scroll-margin-top:24px}
+.jpanel{position:absolute;left:24px;top:8px;width:500px;min-height:0;z-index:4;padding:14px 18px;box-shadow:4px 4px 0 var(--ink)}
+.jpanel h2{font-size:18px}
+.jpanel p{font-size:14px;line-height:1.5}</style>
 </head>
 <body>
 <div class="wrap">
@@ -60,10 +63,11 @@ section[id]{scroll-margin-top:24px}</style>
 <section id="journey" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:24px">
 
 <header style="display:flex;flex-direction:column;gap:8px">
-  <h1 class="label" style="font-size:clamp(32px,5vw,48px);background:var(--yellow);transform:rotate(-1deg)">MY JOURNEY, AS AN EQUITY CURVE</h1>
+  <h1 class="label" style="font-size:clamp(28px,4vw,36px);background:var(--yellow);transform:rotate(-1deg)">MY JOURNEY, AS AN EQUITY CURVE</h1>
   <span class="typed" style="font-size:15px;color:var(--muted)">Click any point and the little guy will jump there.</span>
 </header>
 <div class="mapscroll"><div class="chart" id="chart">
+  <div class="panel jpanel" aria-live="polite"><h2 id="jpt"></h2><p id="jpd"></p></div>
   <svg aria-hidden="true" width="1152" height="600" viewBox="0 0 1152 600" style="position:absolute;left:0;top:0;overflow:visible">
     <g stroke="#CFC6B4" stroke-dasharray="4 6"><line x1="0" y1="140" x2="1152" y2="140"/><line x1="0" y1="240" x2="1152" y2="240"/><line x1="0" y1="340" x2="1152" y2="340"/><line x1="0" y1="440" x2="1152" y2="440"/></g>
     <line x1="0" y1="560" x2="1152" y2="560" stroke="#111" stroke-width="3"/>
@@ -85,12 +89,12 @@ section[id]{scroll-margin-top:24px}</style>
     </g>
   </svg>
 </div></div>
-<div class="panel" aria-live="polite"><h2 id="jpt"></h2><p id="jpd"></p></div>
+
 
 </section>
 
 <section style="display:flex;flex-direction:column;gap:24px">
-  <h2 class="label" style="font-size:44px;background:var(--hot);transform:rotate(-1.5deg)">BUILT ORGANICALLY</h2>
+  <h2 class="label" style="font-size:clamp(28px,4vw,36px);background:var(--hot);transform:rotate(-1.5deg)">BUILT ORGANICALLY</h2>
   <div class="grid2">
     <article class="polaroid" style="transform:rotate(-2deg);display:flex;flex-direction:column;gap:12px">
       <span class="tape" aria-hidden="true" style="top:-12px;left:24px;width:90px;height:26px;background:rgba(43,80,224,.35);transform:rotate(-8deg)"></span>
@@ -111,24 +115,27 @@ section[id]{scroll-margin-top:24px}</style>
 
 <section style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:48px;align-items:start">
   <div id="writing" style="display:flex;flex-direction:column;gap:20px">
-    <h2 class="label" style="font-size:44px;background:var(--ink);color:var(--paper);transform:rotate(1deg)">STUFF I WROTE</h2>
+    <h2 class="label" style="font-size:clamp(28px,4vw,36px);background:var(--ink);color:var(--paper);transform:rotate(1deg)">STUFF I WROTE</h2>
     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px">
       <a href="https://x.com/TrexOpAf/status/2133351003135283607" target="_blank" rel="noopener" class="sticky" style="background:var(--yellow);transform:rotate(-2deg)"><span class="s">from X · prediction markets</span><span class="t">Prediction Market Math for Dummies</span></a>
       <a href="https://x.com/TrexOpAf/status/2132103114883052009" target="_blank" rel="noopener" class="sticky" style="background:#BFD4FF;transform:rotate(2deg)"><span class="s">from X · market making</span><span class="t">Why Market Makers Pay to Get Flat</span></a>
       <a href="https://x.com/TrexOpAf/status/2132434072597082566" target="_blank" rel="noopener" class="sticky" style="background:#FFC2AE;transform:rotate(1deg)"><span class="s">from X · prop trading</span><span class="t">The Mathematics of Prop Firms</span></a>
       <a href="https://x.com/TrexOpAf" target="_blank" rel="noopener" class="sticky" style="background:#fff;border:2px dashed var(--ink);box-shadow:none;align-items:center;justify-content:center;font-family:var(--display);font-size:16px;transform:rotate(-1deg)">ALL WRITING ON X →</a>
     </div>
-    <div id="kart-wrap" tabindex="0" aria-label="Kart Dash mini game. Press space or tap to jump." style="background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:10px;transform:rotate(-.6deg);margin-top:16px;position:relative;outline-offset:4px">
-      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
-        <span style="font-family:var(--display);font-size:20px">KART DASH</span>
-        <span id="kart-hud" class="typed" style="font-size:12px"></span>
+    <div id="content" style="background:var(--blue);color:#fff;padding:24px;transform:rotate(-1deg);margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 28px">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <span style="font-family:var(--display);font-size:24px">FIND ME ON X</span>
+        <span class="typed" style="font-size:16px">@TrexopAf · 650 followers</span>
+        <a href="https://x.com/TrexopAf" target="_blank" rel="noopener" style="align-self:flex-start;background:#fff;color:var(--ink);text-decoration:none;font-family:var(--display);font-size:14px;padding:12px 16px">FOLLOW @TrexopAf →</a>
       </div>
-      <canvas id="kart" style="width:100%;height:220px;display:block;touch-action:manipulation;cursor:pointer;border:2px solid var(--ink)"></canvas>
-      <button type="button" id="kart-msg" style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);background:var(--yellow);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--display);font-size:14px;padding:10px 14px;cursor:pointer;max-width:85%">Tap or press space to race. Jump the cones, survive 15 levels.</button>
+      <div style="display:flex;flex-direction:column;gap:12px;border-left:2px dashed rgba(255,255,255,.5);padding-left:24px">
+        <span style="font-family:var(--display);font-size:24px">FIND ME ON LINKEDIN</span>
+        <a href="https://www.linkedin.com/in/shreyas-ishaque-537617232/" target="_blank" rel="noopener" style="align-self:flex-start;background:#fff;color:var(--ink);text-decoration:none;font-family:var(--display);font-size:14px;padding:12px 16px">FOLLOW SHREYAS →</a>
+      </div>
     </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:20px">
-    <h2 id="desk" class="label" style="font-size:44px;background:#fff;border:3px solid var(--ink);padding:2px 12px;transform:rotate(-1deg)">THE DESK</h2>
+    <h2 id="desk" class="label" style="font-size:clamp(28px,4vw,36px);background:#fff;border:3px solid var(--ink);padding:2px 12px;transform:rotate(-1deg)">THE DESK</h2>
     <div class="typed" style="background:#fff;padding:24px;border:2px solid var(--ink);transform:rotate(.8deg);display:flex;flex-direction:column;gap:14px;font-size:16px">
       <span style="font-family:var(--display);font-size:14px;letter-spacing:.06em">EXPERIENCE</span>
       <div class="cv"><span aria-hidden="true">★</span><div><b>Third Eye Co. · New York · Proprietary Hedge Fund</b><br>Role: Quant Trader (Intern) <span class="when">(Jun 2026 – Sep 2026)</span></div></div>
@@ -142,17 +149,6 @@ section[id]{scroll-margin-top:24px}</style>
         <a href="#journey" style="color:var(--blue);padding:6px 0">see the curve →</a>
       </div>
     </div>
-    <div id="content" style="background:var(--blue);color:#fff;padding:24px;transform:rotate(-1.5deg);display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px 28px">
-      <div style="display:flex;flex-direction:column;gap:12px">
-        <span style="font-family:var(--display);font-size:24px">FIND ME ON X</span>
-        <span class="typed" style="font-size:16px">@TrexopAf · 650 followers</span>
-        <a href="https://x.com/TrexopAf" target="_blank" rel="noopener" style="align-self:flex-start;background:#fff;color:var(--ink);text-decoration:none;font-family:var(--display);font-size:14px;padding:12px 16px">FOLLOW @TrexopAf →</a>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:12px;border-left:2px dashed rgba(255,255,255,.5);padding-left:24px">
-        <span style="font-family:var(--display);font-size:24px">FIND ME ON LINKEDIN</span>
-        <a href="https://www.linkedin.com/in/shreyas-ishaque-537617232/" target="_blank" rel="noopener" style="align-self:flex-start;background:#fff;color:var(--ink);text-decoration:none;font-family:var(--display);font-size:14px;padding:12px 16px">FOLLOW SHREYAS →</a>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -161,7 +157,7 @@ section[id]{scroll-margin-top:24px}</style>
 
 <header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
   <div style="display:flex;flex-direction:column;gap:10px">
-    <h1 class="label" style="font-size:clamp(36px,6vw,56px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">PLAY THE MARKET</h1>
+    <h1 class="label" style="font-size:clamp(28px,4vw,36px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">PLAY THE MARKET</h1>
     <p class="typed" style="margin:0;font-size:17px;max-width:600px">My life, as a prediction market. There are six markets, each one a question about a chapter of my story.</p>
     <p class="typed" style="margin:0;font-size:15px;max-width:600px;line-height:1.6"><b>How it works:</b> you start with $100 of play money. On each market, bet $10 on YES or NO at the price shown. The price is the market’s odds, so the cheaper side pays more if you’re right. Then the market resolves into what actually happened. See how much you finish with.</p>
   </div>
@@ -210,7 +206,7 @@ section[id]{scroll-margin-top:24px}</style>
 <section id="my-life" style="display:flex;flex-direction:column;gap:40px;scroll-margin-top:24px">
 
 <header style="display:flex;flex-direction:column;gap:12px">
-<h1 class="label" style="font-size:clamp(40px,6vw,64px);background:var(--hot);transform:rotate(-1.5deg)">MY LIFE IN POLAROIDS</h1>
+<h1 class="label" style="font-size:clamp(28px,4vw,36px);background:var(--hot);transform:rotate(-1.5deg)">MY LIFE IN POLAROIDS</h1>
 <p class="typed" style="margin:0;font-size:18px;max-width:640px">Snapshots from my life and the things I’ve done along the way. Flip any of them to see what’s written on the back.</p>
 </header>
 <div class="pgrid">
@@ -525,6 +521,5 @@ document.querySelectorAll('.card').forEach(card => {
 });
 })();
 </script>
-<script src="assets/kart.js"></script>
 </body>
 </html>
