@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The receipt · Shreyas Ishaque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Special+Elite&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap" style="gap:36px">
+<div class="backbar"><a href="index.html" class="marker-link">← back to the zine</a><a href="built.html" class="marker-link">or flip the polaroids →</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;justify-content:center">
+  <header style="flex:1 1 320px;max-width:460px;display:flex;flex-direction:column;gap:18px">
+    <h1 class="label" style="font-size:clamp(40px,6vw,60px);background:var(--hot);transform:rotate(-1.5deg)">THINGS I BUILT</h1>
+    <p class="typed" style="margin:0;font-size:18px">Every shop ends the day with a receipt. Here is the one for Bangalore Thrifts, 2021 to 2023.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px">
+      <button type="button" class="btn" id="print">PRINT RECEIPT ▸</button>
+      <button type="button" class="btn btn-ghost" id="all">SHOW IT ALL</button>
+    </div>
+    <span class="marker" style="font-size:20px;transform:rotate(-2deg);align-self:flex-start">keep this for your records ↗</span>
+  </header>
+  <section class="receipt" aria-label="Receipt" aria-live="polite">
+    <div style="text-align:center;display:flex;flex-direction:column;gap:4px;padding-bottom:12px;border-bottom:2px dashed var(--ink)">
+      <span style="font-family:var(--display);font-size:22px">BANGALORE THRIFTS</span>
+      <span>(BLRT) · BANGALORE, INDIA</span>
+      <span>EST. 2021 · CASHIER: SHREYAS</span>
+    </div>
+    <div id="lines"></div>
+    <div id="foot" hidden style="text-align:center;flex-direction:column;gap:6px;padding-top:14px;border-top:2px dashed var(--ink)">
+      <span>THANK YOU · COME AGAIN</span>
+      <span aria-hidden="true" style="font-family:var(--display);font-size:26px;letter-spacing:2px">|||| ||| |||| || |||</span>
+      <span class="marker" style="font-size:20px">no refunds on experience</span>
+    </div>
+  </section>
+</div>
+</div>
+<script>
+const ITEMS = [
+  ['LOCKDOWN IDEA', 'x1'], ['STORE OPENED', '2021'], ['VINTAGE JACKETS + CLOTHING', 'worldwide'],
+  ['SOURCED FROM', 'JP · TH · KR'], ['CUSTOMERS', '3,000+'], ['INSTAGRAM FOLLOWERS', '25K+'],
+  ['SALES CLOSED BY ME', 'most of them'], ['REVENUE (INR)', '7 figures'], ['RANK', '#1 thrift, S. India'],
+  ['BRANDS ADVISED', 'Assortments 2.0 +'], ['THEIR FOLLOWERS', '150K+ combined'], ['AI WORKFLOWS', 'ops automated'],
+  ['SUBTOTAL', 'one business', 'sub'], ['TOTAL', '1 FOUNDER', 'total']
+];
+const lines = document.getElementById('lines'), foot = document.getElementById('foot');
+let timer = null;
+const row = ([l, v, k]) => { const d = document.createElement('div'); d.className = 'rline' + (k ? ' ' + k : ''); const a = document.createElement('span'); a.textContent = l; const b = document.createElement('span'); b.textContent = v; d.append(a, b); return d; };
+const setFoot = (on) => { foot.hidden = !on; foot.style.display = on ? 'flex' : 'none'; };
+function showAll() { clearInterval(timer); lines.replaceChildren(...ITEMS.map(row)); setFoot(true); }
+function print() {
+  clearInterval(timer);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return showAll();
+  lines.replaceChildren(); setFoot(false);
+  let k = 0;
+  timer = setInterval(() => { lines.append(row(ITEMS[k++])); if (k >= ITEMS.length) { clearInterval(timer); setFoot(true); } }, 320);
+}
+document.getElementById('print').onclick = print;
+document.getElementById('all').onclick = showAll;
+// Print on first load when the receipt comes into view
+const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { print(); io.disconnect(); } });
+io.observe(document.querySelector('.receipt'));
+</script>
+</body>
+</html>

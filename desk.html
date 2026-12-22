@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play the market · Shreyas Ishaque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Special+Elite&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="wrap" style="max-width:968px;gap:28px">
+<div class="backbar"><a href="index.html" class="marker-link">← back to the zine</a><a href="curve.html" class="marker-link">or see the equity curve →</a></div>
+
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <h1 class="label" style="font-size:clamp(36px,6vw,56px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">PLAY THE MARKET</h1>
+    <p class="typed" style="margin:0;font-size:17px;max-width:560px">Six markets about my life. You get $100 of play money and $10 a bet. Every market resolves into a chapter of my story.</p>
+  </div>
+  <div style="background:var(--ink);color:var(--paper);padding:14px 18px;display:flex;flex-direction:column;gap:2px;transform:rotate(2deg)">
+    <span class="typed" style="font-size:12px">YOUR BALANCE</span>
+    <span id="bal" style="font-family:var(--display);font-size:30px">$100.00</span>
+  </div>
+</header>
+
+<section id="play" class="box" aria-live="polite" style="padding:32px;display:flex;flex-direction:column;gap:22px">
+  <div class="typed" style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span id="round"></span><span id="tag"></span></div>
+  <h2 id="q" style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,3.4vw,34px);line-height:1.15"></h2>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div class="typed" style="display:flex;justify-content:space-between;font-size:14px"><span id="yesl"></span><span id="nol"></span></div>
+    <div class="bar" aria-hidden="true"><div id="yesbar"></div></div>
+  </div>
+  <div id="buttons" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+    <button type="button" class="buy" id="buyYes" style="background:var(--blue);color:#fff"></button>
+    <button type="button" class="buy" id="buyNo" style="background:var(--hot);color:var(--ink)"></button>
+  </div>
+  <div id="result" hidden style="flex-direction:column;gap:16px;border-top:2px dashed var(--ink);padding-top:20px">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px">
+      <span class="stamp" id="stamp"></span>
+      <span id="pnl" style="font-family:var(--marker);font-size:24px"></span>
+    </div>
+    <h3 id="ct" style="margin:0;font-family:var(--display);font-weight:400;font-size:22px"></h3>
+    <p id="cd" class="typed" style="margin:0;font-size:17px"></p>
+    <button type="button" class="btn" id="next" style="align-self:flex-start"></button>
+  </div>
+</section>
+
+<section id="end" hidden class="box" style="background:var(--yellow);padding:36px;flex-direction:column;gap:18px">
+  <span class="typed" style="font-size:14px">ALL MARKETS SETTLED</span>
+  <h2 id="final" style="margin:0;font-family:var(--display);font-weight:400;font-size:40px"></h2>
+  <p id="verdict" class="typed" style="margin:0;font-size:18px"></p>
+  <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center">
+    <button type="button" class="btn" id="again">PLAY AGAIN</button>
+    <a href="story.html" class="marker-link">see the whole story →</a>
+  </div>
+</section>
+
+<p class="footer">Play money only. Odds are for fun; fund figures are rounded.</p>
+</div>
+<script>
+const R = [
+  { tag: 'AGE 14 · FIRST JOB', q: 'Will a 14-year-old make money selling ice cream at a grocery store?', p: 35, res: 'YES', t: 'The ice cream counter', c: 'My first job selling anything: ice cream at a local grocery store.' },
+  { tag: 'AGE 15 · SIDE HUSTLE', q: 'Will he make his first ₹1 lakh at 15, from parties and custom posters?', p: 20, res: 'YES', t: 'Parties, events and posters', c: 'From 15 to 18 I hosted parties and events and designed custom posters to order. The first ₹1 lakh came at 15.' },
+  { tag: '2021 · LOCKDOWN', q: 'Will a thrift store started in lockdown reach 3,000+ customers worldwide?', p: 30, res: 'YES', t: 'Bangalore Thrifts (BLRT)', c: 'Vintage jackets and clothing sourced from Japan, Thailand and South Korea. It became the biggest thrift store in South India, with 25K+ followers and seven-figure (INR) revenue. I also helped scale Assortments 2.0 and other pages to 150K+ followers combined.' },
+  { tag: '2023 · CROSSROADS', q: 'Will he stay in retail after the store’s run ends in 2023?', p: 65, res: 'NO', t: 'The pivot to markets', c: 'I finished a BSc in Economics, Maths and Statistics at Christ University, interned at KPMG, and moved into quantitative trading.' },
+  { tag: '2024–26 · DUBAI', q: 'Will his systematic crypto book at Hedgit post strong double-digit returns?', p: 50, res: 'YES', t: 'Hedgit, Dubai', c: 'Quant research at a boutique crypto fund: systematic long/short and market-neutral strategies, the firm’s Python backtesting engine, and a mean-reversion risk overlay that lifted the portfolio’s Sharpe.' },
+  { tag: '2026 · NEW YORK', q: 'Will a 45-day prediction-market run at Third Eye Co. finish in profit?', p: 60, res: 'YES', t: 'Third Eye Co., New York', c: 'Market-making and event-driven trading on Polymarket and Kalshi during an MSc internship, plus research for a 9-figure liquid book and an 8-figure distressed portfolio.' }
+];
+const $ = (id) => document.getElementById(id);
+const money = (v) => (v < 0 ? '−$' : '$') + Math.abs(v).toFixed(2);
+let i = 0, bal = 100;
+
+function show() {
+  if (i >= R.length) return end();
+  const r = R[i];
+  $('play').hidden = false; $('end').hidden = true; $('end').style.display = 'none';
+  $('round').textContent = `MARKET ${i + 1} OF ${R.length}`;
+  $('tag').textContent = r.tag; $('q').textContent = r.q;
+  $('yesl').textContent = `YES ${r.p}¢`; $('nol').textContent = `NO ${100 - r.p}¢`;
+  $('yesbar').style.width = r.p + '%';
+  $('buyYes').textContent = `BUY YES · ${r.p}¢`; $('buyNo').textContent = `BUY NO · ${100 - r.p}¢`;
+  $('buttons').style.display = 'grid'; $('result').hidden = true; $('result').style.display = 'none';
+  $('bal').textContent = money(bal);
+}
+function buy(side) {
+  const r = R[i];
+  const price = side === 'YES' ? r.p : 100 - r.p;
+  const d = side === r.res ? 10 * (100 - price) / price : -10;
+  bal += d;
+  $('buttons').style.display = 'none';
+  $('result').hidden = false; $('result').style.display = 'flex';
+  $('stamp').textContent = 'RESOLVED ' + r.res;
+  $('pnl').textContent = `You bought ${side}: ${d >= 0 ? '+' : ''}${money(d)}`;
+  $('pnl').style.color = d >= 0 ? '#1E7A3A' : '#B8360E';
+  $('ct').textContent = r.t; $('cd').textContent = r.c;
+  $('next').textContent = i === R.length - 1 ? 'SETTLE UP →' : 'NEXT MARKET →';
+  $('bal').textContent = money(bal);
+  $('next').focus();
+}
+function end() {
+  $('play').hidden = true; $('end').hidden = false; $('end').style.display = 'flex';
+  $('final').textContent = 'You finished with ' + money(bal);
+  $('verdict').textContent = bal > 150 ? 'You backed the long shots, and the long shots kept paying.'
+    : bal >= 100 ? 'In the green. A decent read on an unlikely path.'
+    : 'In the red. Most people underprice the kid with the ice cream cart.';
+  $('bal').textContent = money(bal);
+}
+$('buyYes').onclick = () => buy('YES');
+$('buyNo').onclick = () => buy('NO');
+$('next').onclick = () => { i++; show(); };
+$('again').onclick = () => { i = 0; bal = 100; show(); };
+show();
+</script>
+</body>
+</html>

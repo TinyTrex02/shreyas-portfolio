@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My career as an equity curve · Shreyas Ishaque</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Special+Elite&family=Permanent+Marker&family=Space+Grotesk:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>#curve{stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 2.2s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}@media (prefers-reduced-motion: reduce){#curve{stroke-dasharray:none;stroke-dashoffset:0}}</style>
+</head>
+<body>
+<div class="wrap" style="gap:28px">
+<div class="backbar"><a href="index.html" class="marker-link">← back to the zine</a><a href="desk.html" class="marker-link">play the market →</a></div>
+<header style="display:flex;flex-direction:column;gap:8px">
+<h1 class="label" style="font-size:clamp(32px,5vw,48px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">MY CAREER, AS AN EQUITY CURVE</h1>
+<span class="typed" style="font-size:15px;color:var(--muted)">Illustrative, not real P&amp;L. Click a point to read that chapter.</span>
+</header>
+<div class="mapscroll"><div class="chart">
+<svg aria-hidden="true" width="1152" height="600" viewBox="0 0 1152 600" style="position:absolute;left:0;top:0;overflow:visible"><line x1="0" y1="140" x2="1152" y2="140" stroke="#CFC6B4" stroke-dasharray="4 6"/><line x1="0" y1="240" x2="1152" y2="240" stroke="#CFC6B4" stroke-dasharray="4 6"/><line x1="0" y1="340" x2="1152" y2="340" stroke="#CFC6B4" stroke-dasharray="4 6"/><line x1="0" y1="440" x2="1152" y2="440" stroke="#CFC6B4" stroke-dasharray="4 6"/><line x1="0" y1="560" x2="1152" y2="560" stroke="#111" stroke-width="3"/><line x1="0" y1="40" x2="0" y2="560" stroke="#111" stroke-width="3"/><path d="M 60 500 L 190 440 L 330 340 L 460 280 L 590 320 L 720 230 L 850 190 L 980 130 L 1100 90 L 1100 560 L 60 560 Z" fill="#2B50E0" fill-opacity="0.12"/><path id="curve" d="M 60 500 L 190 440 L 330 340 L 460 280 L 590 320 L 720 230 L 850 190 L 980 130 L 1100 90" fill="none" stroke="#2B50E0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="xlabel" style="left:0px;top:572px">age 14</div>
+<div class="ptlabel" style="left:-20px;top:450px">14 · ice cream</div>
+<button type="button" class="pt" data-key="ice" aria-pressed="false" aria-label="14 · ice cream, age 14" style="left:44px;top:484px"></button>
+<div class="xlabel" style="left:130px;top:572px">15–18</div>
+<div class="ptlabel" style="left:110px;top:390px">parties &amp; posters</div>
+<button type="button" class="pt" data-key="posters" aria-pressed="false" aria-label="parties and posters, 15–18" style="left:174px;top:424px"></button>
+<div class="xlabel" style="left:270px;top:572px">2021</div>
+<div class="ptlabel" style="left:250px;top:290px">BLRT launches</div>
+<button type="button" class="pt" data-key="blrt" aria-pressed="false" aria-label="BLRT launches, 2021" style="left:314px;top:324px"></button>
+<div class="xlabel" style="left:400px;top:572px">2022</div>
+<div class="ptlabel" style="left:380px;top:230px">brands scaled</div>
+<button type="button" class="pt" data-key="brands" aria-pressed="false" aria-label="brands scaled, 2022" style="left:444px;top:264px"></button>
+<div class="xlabel" style="left:530px;top:572px">2023</div>
+<div class="ptlabel" style="left:510px;top:344px">store closes → KPMG</div>
+<button type="button" class="pt" data-key="christ" aria-pressed="false" aria-label="store closes → KPMG, 2023" style="left:574px;top:304px"></button>
+<div class="xlabel" style="left:660px;top:572px">2024</div>
+<div class="ptlabel" style="left:640px;top:180px">Hedgit</div>
+<button type="button" class="pt" data-key="hedgit" aria-pressed="false" aria-label="Hedgit, 2024" style="left:704px;top:214px"></button>
+<div class="xlabel" style="left:790px;top:572px">2025</div>
+<div class="ptlabel" style="left:770px;top:140px">Bath MSc</div>
+<button type="button" class="pt" data-key="bath" aria-pressed="false" aria-label="Bath MSc, 2025" style="left:834px;top:174px"></button>
+<div class="xlabel" style="left:920px;top:572px">2026</div>
+<div class="ptlabel" style="left:900px;top:80px">Third Eye Co.</div>
+<button type="button" class="pt" data-key="thirdeye" aria-pressed="false" aria-label="Third Eye Co., 2026" style="left:964px;top:114px"></button>
+<div class="xlabel" style="left:1040px;top:572px">now</div>
+<div class="ptlabel" style="left:1020px;top:40px">now</div>
+<button type="button" class="pt" data-key="now" aria-pressed="false" aria-label="now, now" style="left:1084px;top:74px"></button>
+</div></div>
+<div class="panel" aria-live="polite"><h2 id="pt"></h2><p id="pd"></p></div>
+</div>
+<script src="assets/chapters.js"></script>
+<script>
+const pts=[...document.querySelectorAll('.pt')];
+function pick(k){
+  const c=CHAPTERS[k]; document.getElementById('pt').textContent=c.t; document.getElementById('pd').textContent=c.d;
+  pts.forEach(b=>b.setAttribute('aria-pressed', b.dataset.key===k));
+}
+pts.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.key)));
+pick('now');
+</script>
+</body>
+</html>
