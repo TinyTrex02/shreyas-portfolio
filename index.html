@@ -31,13 +31,15 @@ section[id]{scroll-margin-top:24px}
 .market-game #buttons{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))!important}
 .market-game .buy{font-size:clamp(14px,1.3vw,18px);padding:clamp(12px,1.4vw,18px)}
 #round,#tag{white-space:nowrap}
-.mcard{display:flex;flex-direction:column;padding:clamp(20px,2.4vw,30px);min-height:540px}
+.mcard{display:flex;flex-direction:column;padding:clamp(22px,2.6vw,34px)}
+.mcard.ended{background:var(--yellow)}
+.mcard #mend{justify-content:center;gap:20px}
 .mstate{display:flex;flex-direction:column;gap:18px;flex:1}
 .mstate[hidden],.mresult[hidden],#odds[hidden],.mbuttons[hidden]{display:none!important}
 .mtags{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:13px}
 .mq-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(20px,1.9vw,27px);line-height:1.15}
 .mbuttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-top:auto}
-.mresult{display:flex;flex-direction:column;gap:10px;border-top:2px dashed var(--ink);padding-top:16px;flex:1}
+.mresult{display:flex;flex-direction:column;gap:14px;border-top:2px dashed var(--ink);padding-top:16px}
 .mresult .stamp{font-size:17px;padding:4px 10px}
 .reveal-wrap{position:relative}
 .reveal-wrap .mapscroll{transition:filter .9s ease}
@@ -85,7 +87,7 @@ section[id]{scroll-margin-top:24px}
 
 <section id="market" class="market" style="scroll-margin-top:24px">
   <div class="market-copy">
-    <h2 class="label" style="font-size:clamp(28px,4vw,36px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">GAMBLE WITH MY LIFE</h2>
+    <h2 class="label" style="font-size:clamp(28px,4vw,36px);background:var(--yellow);transform:rotate(-1deg)">GAMBLE WITH MY LIFE</h2>
     <p class="typed" style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.55">Take bets on my life. Each card is a prediction market on a real moment from my story, and you decide whether it happened.</p>
     <p class="typed" style="margin:0;font-size:15px;line-height:1.65"><b>How it works:</b> you start with $100 of play money and bet $10 on each of six markets. Buy <b>YES</b> if you think it happened, <b>NO</b> if you think it didn’t. The price is the market’s odds: YES at 35¢ means a 35% chance. The less likely side pays more, so a 35¢ YES that comes true turns your $10 into about $28.57. After every bet the market resolves, and you read what really happened. See how much you finish with.</p>
     <p class="footer" style="margin:0">Play money only. Odds are for fun; fund figures are approximate.</p>
@@ -109,19 +111,16 @@ section[id]{scroll-margin-top:24px}
         <span class="stamp" id="stamp"></span>
         <span id="pnl" style="font-family:var(--marker);font-size:20px"></span>
       </div>
-      <h3 id="ct" style="margin:0;font-family:var(--display);font-weight:400;font-size:18px"></h3>
-      <p id="cd" class="typed" style="margin:0;font-size:15px;line-height:1.5"></p>
-      <button type="button" class="btn" id="next" style="align-self:flex-start;margin-top:auto"></button>
+      <button type="button" class="btn" id="next" style="align-self:flex-start"></button>
     </div>
   </div>
   <div id="mend" class="mstate" hidden>
-    <span class="typed" style="font-size:13px">ALL SIX MARKETS SETTLED</span>
-    <h2 id="final" style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1.1"></h2>
-    <p id="verdict" class="typed" style="margin:0;font-size:16px;line-height:1.5"></p>
-    <p class="typed" style="margin:0;font-size:15px;line-height:1.5">You’ve bet on six moments. Now see how the whole thing actually played out.</p>
-    <div style="display:flex;flex-direction:column;gap:12px;margin-top:auto">
-      <button type="button" class="buy" id="revealBtn" style="background:var(--yellow);color:var(--ink)">REVEAL WHAT REALLY HAPPENED ↓</button>
-      <button type="button" class="btn btn-ghost" id="again" style="align-self:flex-start">PLAY AGAIN</button>
+    <span class="typed" style="font-size:14px">ALL MARKETS SETTLED</span>
+    <h2 id="final" style="margin:0;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,36px);line-height:1.1"></h2>
+    <p id="verdict" class="typed" style="margin:0;font-size:17px;line-height:1.5"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center">
+      <button type="button" class="btn" id="again">PLAY AGAIN</button>
+      <button type="button" class="marker-link" id="revealBtn" style="background:none;border:none;cursor:pointer;font-size:19px;text-decoration:underline;white-space:nowrap;padding:8px 0">reveal what really happened →</button>
     </div>
   </div>
 </section>
@@ -131,7 +130,7 @@ section[id]{scroll-margin-top:24px}
 <section id="journey" style="display:flex;flex-direction:column;gap:24px;scroll-margin-top:24px">
 
 <header style="display:flex;flex-direction:column;gap:8px">
-  <h1 class="label" style="font-size:clamp(28px,4vw,36px);background:var(--yellow);transform:rotate(-1deg)">MY JOURNEY, AS AN EQUITY CURVE</h1>
+  <h1 class="label" style="font-size:clamp(28px,4vw,36px);background:#fff;border:3px solid var(--ink);transform:rotate(-1deg)">MY JOURNEY, AS AN EQUITY CURVE</h1>
   <span class="typed" id="jsub" style="font-size:15px;color:var(--muted)">How it all really played out. Click any point and the little guy will jump there.</span>
 </header>
 <div class="reveal-wrap locked" id="revealWrap">
@@ -497,7 +496,7 @@ const show = (el, on) => { el.hidden = !on; };
 function render() {
   $('bal').textContent = money(bal);
   if (i >= R.length) {
-    show($('mq'), false); show($('mend'), true);
+    show($('mq'), false); show($('mend'), true); $('play').classList.add('ended');
     $('final').textContent = 'You finished with ' + money(bal);
     $('verdict').textContent = bal > 150 ? 'You backed the long shots, and the long shots kept paying.'
       : bal >= 100 ? 'In the green. A decent read on an unlikely path.'
@@ -505,7 +504,7 @@ function render() {
     return;
   }
   const r = R[i];
-  show($('mend'), false); show($('mq'), true);
+  show($('mend'), false); show($('mq'), true); $('play').classList.remove('ended');
   $('round').textContent = `MARKET ${i + 1} OF ${R.length}`;
   $('tag').textContent = r.tag; $('q').textContent = r.q;
   $('yesl').textContent = `YES ${r.p}¢`; $('nol').textContent = `NO ${100 - r.p}¢`;
@@ -518,11 +517,10 @@ function buy(side) {
   const price = side === 'YES' ? r.p : 100 - r.p;
   const d = side === r.res ? 10 * (100 - price) / price : -10;
   bal += d;
-  show($('odds'), false); show($('buttons'), false); show($('result'), true);
+  show($('buttons'), false); show($('result'), true);
   $('stamp').textContent = 'RESOLVED ' + r.res;
   $('pnl').textContent = `You bought ${side}: ${d >= 0 ? '+' : ''}${money(d)}`;
   $('pnl').style.color = d >= 0 ? '#1E7A3A' : '#B8360E';
-  $('ct').textContent = r.t; $('cd').textContent = r.c;
   $('next').textContent = i === R.length - 1 ? 'SETTLE UP →' : 'NEXT MARKET →';
   $('bal').textContent = money(bal);
   $('next').focus({preventScroll: true});
