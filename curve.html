@@ -16,6 +16,8 @@
   #guy .body{transform-origin:50% 100%;transition:transform .12s}
   #guy.squash .body{transform:scale(1.2,.78)}
   #guy.lean .body{transform:rotate(-14deg)}
+  #guy.brace .body{transform:scale(1.28,.62);transition:transform .22s cubic-bezier(.3,.7,.4,1)}
+  #guy.stretch .body{transform:scale(.82,1.22)}
   @media (prefers-reduced-motion: reduce){#curve{stroke-dasharray:none;stroke-dashoffset:0}}
 </style>
 </head>
@@ -24,7 +26,7 @@
 <div class="backbar"><a href="index.html" class="marker-link">← back to the zine</a><a href="desk.html" class="marker-link">play the market →</a></div>
 <header style="display:flex;flex-direction:column;gap:8px">
   <h1 class="label" style="font-size:clamp(32px,5vw,48px);background:var(--yellow);transform:rotate(-1deg)">MY JOURNEY, AS AN EQUITY CURVE</h1>
-  <span class="typed" style="font-size:15px;color:var(--muted)">Click any point and the little guy will jump there. Illustrative, not real P&amp;L.</span>
+  <span class="typed" style="font-size:15px;color:var(--muted)">Click any point and the little guy will jump there.</span>
 </header>
 <div class="mapscroll"><div class="chart" id="chart">
   <svg aria-hidden="true" width="1152" height="600" viewBox="0 0 1152 600" style="position:absolute;left:0;top:0;overflow:visible">
@@ -76,7 +78,7 @@ const btns = P.map((p, i) => {
 const guy = document.getElementById('guy');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let at = P.length - 1, busy = false, queued = null;
-const place = (x, y, flip) => { guy.style.transform = `translate(${x - 24}px, ${y - 80}px) scaleX(${flip ? -1 : 1})`; };
+const place = (x, y, flip, rot = 0) => { guy.style.transform = `translate(${x - 24}px, ${y - 80}px) rotate(${rot}deg) scaleX(${flip ? -1 : 1})`; };
 const show = (i) => {
   document.getElementById('pt').textContent = P[i].t; document.getElementById('pd').textContent = P[i].d;
   btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
@@ -95,16 +97,32 @@ async function hop(a, b) {               // forward: jump in an arc from dot a t
   await tween(380, t => { const e = ease(t); place(A.x + (B.x - A.x) * e, A.y + (B.y - A.y) * e - h * 4 * e * (1 - e), false); });
   await land();
 }
+async function leap(a, b) {              // long jump (3+ dots): brace in a squat, then launch over the dots in one arc
+  const A = P[a], B = P[b], n = b - a;
+  guy.classList.add('brace');
+  await new Promise(r => setTimeout(r, 300));
+  guy.classList.remove('brace'); guy.classList.add('stretch');
+  const h = Math.min(250, 110 + n * 28 + Math.abs(B.y - A.y) * .3);
+  await tween(420 + n * 70, t => {
+    const e = ease(t);
+    place(A.x + (B.x - A.x) * e, A.y + (B.y - A.y) * e - h * 4 * e * (1 - e), false, n >= 4 ? 360 * e : 0);
+    if (t > .55) guy.classList.remove('stretch');
+  });
+  guy.classList.add('brace');
+  await new Promise(r => setTimeout(r, 170));
+  guy.classList.remove('brace');
+}
 async function slide(a, b) {             // backward: slide down along the curve
   const A = P[a], B = P[b];
   guy.classList.add('lean');
   await tween(260, t => place(A.x + (B.x - A.x) * t, A.y + (B.y - A.y) * t, true));
 }
-async function go(i) {
+async function go(i, stepwise = false) {
   if (busy) { queued = i; return; }
   if (i === at) { show(i); return; }
   busy = true; show(i);
   if (reduce) { place(P[i].x, P[i].y, false); at = i; }
+  else if (i - at > 2 && !stepwise) { await leap(at, i); at = i; }
   else if (i > at) { while (at < i) { await hop(at, at + 1); at++; } }
   else { while (at > i) { await slide(at, at - 1); at--; } guy.classList.remove('lean'); place(P[at].x, P[at].y, false); await land(); }
   busy = false;
@@ -113,7 +131,7 @@ async function go(i) {
 
 // start at the beginning and hop up to now once the curve has drawn
 at = 0; place(P[0].x, P[0].y, false); show(0);
-setTimeout(() => go(P.length - 1), reduce ? 0 : 1600);
+setTimeout(() => go(P.length - 1, true), reduce ? 0 : 1600);
 </script>
 </body>
 </html>
