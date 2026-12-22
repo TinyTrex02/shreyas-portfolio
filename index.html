@@ -77,6 +77,14 @@
       <a href="https://x.com/TrexOpAf/status/2132434072597082566" target="_blank" rel="noopener" class="sticky" style="background:#FFC2AE;transform:rotate(1deg)"><span class="s">from X · prop trading</span><span class="t">The Mathematics of Prop Firms</span></a>
       <a href="https://x.com/TrexOpAf" target="_blank" rel="noopener" class="sticky" style="background:#fff;border:2px dashed var(--ink);box-shadow:none;align-items:center;justify-content:center;font-family:var(--display);font-size:16px;transform:rotate(-1deg)">ALL WRITING ON X →</a>
     </div>
+    <div id="kart-wrap" tabindex="0" aria-label="Kart Dash mini game. Press space or tap to jump." style="background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:14px;display:flex;flex-direction:column;gap:10px;transform:rotate(-.6deg);margin-top:16px;position:relative;outline-offset:4px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap">
+        <span style="font-family:var(--display);font-size:20px">KART DASH</span>
+        <span id="kart-hud" class="typed" style="font-size:12px"></span>
+      </div>
+      <canvas id="kart" style="width:100%;height:220px;display:block;touch-action:manipulation;cursor:pointer;border:2px solid var(--ink)"></canvas>
+      <button type="button" id="kart-msg" style="position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);background:var(--yellow);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--display);font-size:14px;padding:10px 14px;cursor:pointer;max-width:85%">Tap or press space to race. Jump the cones, survive 15 levels.</button>
+    </div>
   </div>
   <div style="display:flex;flex-direction:column;gap:20px">
     <h2 id="desk" class="label" style="font-size:44px;background:#fff;border:3px solid var(--ink);padding:2px 12px;transform:rotate(-1deg)">THE DESK</h2>
@@ -109,5 +117,6 @@
 
 <footer class="footer">© Shreyas Ishaque · made in Bangalore, Bath &amp; Bandra, mainly on my bed</footer>
 </div>
+<script src="assets/kart.js"></script>
 </body>
 </html>
