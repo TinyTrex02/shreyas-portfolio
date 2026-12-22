@@ -7,13 +7,11 @@ A zine-style portfolio: plain HTML, CSS and JavaScript. No build step, so Vercel
 | File | What it is |
 |---|---|
 | `index.html` | Home: the zine |
-| `story.html` | Life story as a clickable mind map |
-| `curve.html` | Career as an (illustrative) equity curve |
+| `curve.html` | My journey as an (illustrative) equity curve, with a figure that jumps between points |
 | `desk.html` | Prediction-market game: bet on chapters of my life |
 | `built.html` | Flip polaroids from the Bangalore Thrifts years |
-| `receipt.html` | The Bangalore Thrifts receipt |
 
-Chapter text for the map and the curve lives in one file: `assets/chapters.js`.
+Every chapter of the journey lives in one file, `assets/chapters.js`. Add, remove or reorder entries there and the curve updates.
 
 ## Adding photos
 
