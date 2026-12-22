@@ -80,3 +80,4 @@ a{color:var(--ink)} a:hover{color:var(--blue)}
 .cv .when{color:var(--muted);white-space:nowrap}
 .card{cursor:pointer}
 .card a{cursor:pointer}
+@media (max-width:420px){.card{height:470px}}
