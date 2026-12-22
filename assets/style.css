@@ -55,7 +55,7 @@ a{color:var(--ink)} a:hover{color:var(--blue)}
 .bar div{background:var(--blue);transition:width .3s}
 .stamp{border:4px solid var(--hot);color:#B8360E;font-family:var(--display);font-size:22px;padding:6px 14px;transform:rotate(-6deg);animation:stampIn .35s ease-out;display:inline-block}
 @keyframes stampIn{from{transform:rotate(-8deg) scale(1.6);opacity:0}}
-.buy{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:18px;font-family:var(--display);font-size:20px;cursor:pointer}
+.buy{border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:clamp(16px,2vw,22px);font-family:var(--display);font-size:clamp(17px,2vw,22px);cursor:pointer}
 
 /* polaroids */
 .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px 44px;padding-top:12px}
