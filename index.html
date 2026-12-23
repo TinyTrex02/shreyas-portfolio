@@ -94,7 +94,7 @@ section[id]{scroll-margin-top:24px}
   <div class="market-copy">
     <h2 class="label" style="font-size:clamp(28px,4vw,36px);background:var(--yellow);transform:rotate(-1deg)">GAMBLE WITH MY LIFE</h2>
     <p class="typed" style="margin:0;font-size:clamp(16px,1.5vw,19px);line-height:1.55">Take bets on my life. Each card is a prediction market on a real moment from my story, and you decide whether it happened.</p>
-    <p class="typed" style="margin:0;font-size:15px;line-height:1.65"><b>How it works:</b> you start with $100 of play money and bet $10 on each of six markets. Buy <b>YES</b> if you think it happened, <b>NO</b> if you think it didn’t. The price is the market’s odds: YES at 35¢ means a 35% chance. The less likely side pays more, so a 35¢ YES that comes true turns your $10 into about $28.57. After every bet the market resolves, and you read what really happened. See how much you finish with.</p>
+    <p class="typed" style="margin:0;font-size:15px;line-height:1.65"><b>How it works:</b> you get $100 of play money. Each market costs $10 to bet on. Pick <b>YES</b> if you think it happened, or <b>NO</b> if you think it didn’t. The price shows how likely it looks, so a 35¢ YES means about a 1 in 3 chance. The less likely your pick, the more you win if you’re right. After each bet you find out the answer. Try to finish with more than you started.</p>
     <p class="footer" style="margin:0">Play money only. Odds are for fun; fund figures are approximate.</p>
   </div>
   <div class="market-game">
@@ -214,12 +214,12 @@ section[id]{scroll-margin-top:24px}
     <h2 id="desk" class="label" style="font-size:clamp(28px,4vw,36px);background:#fff;border:3px solid var(--ink);padding:2px 12px;transform:rotate(-1deg)">THE DESK</h2>
     <div class="typed" style="background:#fff;padding:24px;border:2px solid var(--ink);transform:rotate(.8deg);display:flex;flex-direction:column;gap:14px;font-size:16px">
       <span style="font-family:var(--display);font-size:14px;letter-spacing:.06em">EXPERIENCE</span>
-      <div class="cv"><span aria-hidden="true">★</span><div><b>Third Eye Co. · New York · Proprietary Hedge Fund</b><br>Role: Quant Trader (Intern) <span class="when">(Jun 2026 – Sep 2026)</span></div></div>
-      <div class="cv"><span aria-hidden="true">★</span><div><b>Hedgit · Dubai · Crypto Hedge Fund</b><br>Role: Quant Researcher <span class="when">(Dec 2024 – Jan 2026)</span></div></div>
-      <div class="cv"><span aria-hidden="true">★</span><div><b>KPMG · Bangalore · Government &amp; Public Sector</b><br>Role: Analyst Intern <span class="when">(May 2023 – Jul 2023)</span></div></div>
+      <div class="cv"><span aria-hidden="true">★</span><div><b>Third Eye Co. · New York · Proprietary Hedge Fund</b><br>Role: Quant Trader (Intern) <span class="when">(Jun 2026 - Sep 2026)</span></div></div>
+      <div class="cv"><span aria-hidden="true">★</span><div><b>Hedgit · Dubai · Crypto Hedge Fund</b><br>Role: Quant Researcher <span class="when">(Dec 2024 - Jan 2026)</span></div></div>
+      <div class="cv"><span aria-hidden="true">★</span><div><b>KPMG · Bangalore · Government &amp; Public Sector</b><br>Role: Analyst Intern <span class="when">(May 2023 - Jul 2023)</span></div></div>
       <span style="font-family:var(--display);font-size:14px;letter-spacing:.06em;margin-top:6px">EDUCATION</span>
-      <div class="cv"><span aria-hidden="true">★</span><div><b>University of Bath</b><br>MSc Financial Engineering with Risk Management <span class="when">(Sep 2025 – Sep 2026)</span></div></div>
-      <div class="cv"><span aria-hidden="true">★</span><div><b>Christ University</b><br>BSc Mathematics, Statistics &amp; Economics <span class="when">(2021 – 2024)</span></div></div>
+      <div class="cv"><span aria-hidden="true">★</span><div><b>University of Bath</b><br>MSc Financial Engineering with Risk Management <span class="when">(Sep 2025 - Sep 2026)</span></div></div>
+      <div class="cv"><span aria-hidden="true">★</span><div><b>Christ University</b><br>BSc Mathematics, Statistics &amp; Economics <span class="when">(2021 - 2024)</span></div></div>
     </div>
   </div>
 </section>
@@ -314,7 +314,6 @@ window.revealJourney = (scroll) => {
   wrapEl.classList.remove('locked');
   setTimeout(() => { cover.hidden = true; }, reduce ? 0 : 700);
   document.getElementById('curve').classList.add('go');
-  setTimeout(() => go(P.length - 1, true), reduce ? 0 : 1800);
 };
 document.getElementById('revealSkip').addEventListener('click', () => window.revealJourney(false));
 })();
@@ -326,7 +325,7 @@ const R = [
   { tag: 'AGE 15 · SIDE HUSTLE', q: 'Will he make his first ₹1 lakh at 15, from parties and custom posters?', p: 20, res: 'YES', t: 'Parties, events and posters', c: 'From 15 to 18 I hosted parties and events and designed custom posters to order. The first ₹1 lakh came at 15.' },
   { tag: '2021 · LOCKDOWN', q: 'Will a thrift store started in lockdown reach 3,000+ customers worldwide?', p: 30, res: 'YES', t: 'Bangalore Thrifts (BLRT)', c: 'Vintage clothing and items sourced from Japan, Thailand and South Korea. It became the biggest thrift store in South India, with 25K+ followers. I also helped scale Assortments 2.0 and other pages to 150K+ followers combined.' },
   { tag: '2024 · CROSSROADS', q: 'Will he stay in retail after the store’s run ends in 2024?', p: 65, res: 'NO', t: 'The pivot to markets', c: 'I finished a BSc in Economics, Maths and Statistics at Christ University, interned at KPMG, and moved into quantitative trading.' },
-  { tag: '2024–26 · DUBAI', q: 'Will the crypto fund he joins in Dubai run at a 30% CAGR with a Sharpe above 2?', p: 50, res: 'YES', t: 'Hedgit, Dubai', c: 'Quant research at a boutique crypto fund: systematic long/short and market-neutral strategies, the firm’s Python backtesting engine, and a mean-reversion risk overlay. Our fund ran at a CAGR of around 30% with a Sharpe of 2+.' },
+  { tag: '2024-26 · DUBAI', q: 'Will the crypto fund he joins in Dubai run at a 30% CAGR with a Sharpe above 2?', p: 50, res: 'YES', t: 'Hedgit, Dubai', c: 'Quant research at a boutique Crypto Hedge Fund: Systematic Long/Short and market-neutral strategies, the firm’s Python backtesting engine, and regime-aware risk models. Our fund ran at a CAGR of around 30% with a Sharpe of 2+.' },
   { tag: '2026 · NEW YORK', q: 'Will a 45-day prediction-market run at Third Eye Co. finish in profit?', p: 60, res: 'YES', t: 'Third Eye Co., New York', c: 'Market-making and event-driven trading on Polymarket and Kalshi during an MSc internship, plus research for a 9-figure liquid book and an 8-figure distressed portfolio.' }
 ];
 const $ = (id) => document.getElementById(id);
