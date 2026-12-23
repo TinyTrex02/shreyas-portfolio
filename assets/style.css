@@ -1,8 +1,8 @@
 :root{
   --paper:#E9E3D6; --ink:#111; --hot:#FF5A2A; --blue:#2B50E0; --yellow:#F7E27A;
   --tape:rgba(242,200,80,.75); --slot:#CFC6B4; --muted:#4A453C;
-  --display:'Archivo Black',sans-serif; --type:'Special Elite',monospace;
-  --marker:'Permanent Marker',cursive; --body:'Space Grotesk',sans-serif;
+  --display:'Archivo Black',sans-serif; --type:'Plus Jakarta Sans',system-ui,sans-serif;
+  --marker:'Permanent Marker',cursive; --body:'Plus Jakarta Sans',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
