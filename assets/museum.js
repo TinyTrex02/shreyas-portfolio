@@ -7,14 +7,20 @@ const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const metaOf = g => [g.kind || 'Game', g.how, g.note].filter(Boolean).join(' · ');
 
+const picturesOf = g => [[g.img, g.line], ...(g.shots || []).map(([n, text]) => [g.img.replace('.webp', `-${n}.webp`), text])];
+function thumbs(g, box, choose) { // a row of small pictures; choose(i) runs on click
+  box.replaceChildren(...picturesOf(g).map(([src, text], i) => { const b = el('button', { type: 'button', ariaLabel: i ? text : `${g.title}, main picture`, ariaPressed: String(!i) }, el('img', { src, alt: '', width: 768, height: 480, loading: 'lazy' })); b.onclick = () => choose(i); return b; }));
+}
+const press = (box, k) => [...box.children].forEach((b, i) => { b.ariaPressed = String(i === k); });
+
 /* ---------- plain list: the fallback, and the LIST button ---------- */
 for (const g of GAMES) {
   const acts = el('div', { className: 'acts' });
   if (g.play) acts.append(el('a', { className: 'chip go', href: g.play, target: '_blank', rel: 'noopener', textContent: 'PLAY IT', ariaLabel: `Play ${g.title}` }));
-  acts.append(el('a', { className: 'chip', href: g.code, target: '_blank', rel: 'noopener', textContent: 'SEE THE CODE', ariaLabel: `See the code for ${g.title}` }));
-  $('items').append(el('li', { className: 'item' },
-    el('img', { loading: 'lazy', width: 768, height: 480, alt: g.alt, src: g.img }),
-    el('h2', { textContent: g.title }), el('span', { className: 'meta', textContent: metaOf(g) }), el('p', { textContent: g.line }), acts));
+  if (g.code) acts.append(el('a', { className: 'chip', href: g.code, target: '_blank', rel: 'noopener', textContent: 'SEE THE CODE', ariaLabel: `See the code for ${g.title}` }));
+  const big = el('img', { loading: 'lazy', width: 768, height: 480, alt: g.alt, src: g.img }), row = el('div', { className: 'shots' }), text = el('p', { textContent: g.line });
+  thumbs(g, row, i => { const [src, t] = picturesOf(g)[i]; big.src = src; big.alt = i ? t : g.alt; text.textContent = t; press(row, i); });
+  $('items').append(el('li', { className: 'item' }, big, row, el('h2', { textContent: g.title }), el('span', { className: 'meta', textContent: metaOf(g) }), text, acts));
 }
 
 const canvas = $('view');
@@ -31,11 +37,11 @@ const wrap = a => atan2(sin(a), cos(a));
 const HW = 6, H = 6.6, BAY = 8, PW = 4.4, PH = 2.75, PY = 3.0;   // half width, height, bay length, picture size and centre
 const ROWS = ceil(GAMES.length / 2), ZS = 9, rowZ = r => -6 - BAY * r, ZE = rowZ(ROWS - 1) - 9;
 const MIRROR = { w: 2.3, y0: 0.4, y1: 4.7 };
-const stops = GAMES.map((g, i) => {
+const stops = GAMES.map((g, i) => { // slide: 1 means the picture is at rest
   const s = i % 2 ? 1 : -1, z = rowZ(i >> 1);
   // o/u/v: the picture's corner and edges. spot: where the visitor stands. n: out of the wall.
   return { g, s, z, n: [-s, 0], c: [s * (HW - .16), PY, z], o: [s * (HW - .16), PY - PH / 2, z - s * PW / 2], u: [0, 0, s * PW], v: [0, PH, 0],
-    spot: [s * 3.1, z + 3.0], face: atan2(s * 2.9, 1.9), near: [s * 3.9, z] };
+    spot: [s * 3.1, z + 3.0], face: atan2(s * 2.9, 1.9), near: [s * 3.9, z], slide: 1, k: 0 };
 });
 stops.push({ end: true, g: { title: 'What should I build next?', line: 'This one is just a mirror for now. Everything else I’ve made, finished or not, is on my GitHub.', code: GITHUB, accent: '#2B50E0', kind: 'Empty frame' },
   c: [0, 2.5, ZE], n: [0, 1], o: [-MIRROR.w, MIRROR.y0, ZE + .02], u: [MIRROR.w * 2, 0, 0], v: [0, MIRROR.y1 - MIRROR.y0, 0], spot: [0, ZE + 3.4], face: 0, near: [0, ZE + 3] });
@@ -105,6 +111,7 @@ const MODELS = {
   marshmallow: [[-.8,0,0,2.2,.5,.6,'#8A5A34'],[.8,0,0,.6,.5,2.2,'#8A5A34'],[0,.5,0,1.5,.6,1.5,ORANGE],[0,1.1,0,.9,.6,.9,YELLOW],[0,1.7,0,.2,.5,.2,'#8A5A34'],[0,2.2,0,2,1.9,2,'#FFFDF8'],[-.4,3.2,1,.25,.4,.1,INK],[.4,3.2,1,.25,.4,.1,INK],[0,2.8,1,.6,.18,.1,INK]],
   cat: [[0,0,0,1.8,1.7,1.4,'#F59A3C'],[0,.2,.7,1,1.1,.15,'#FFF3DF'],[0,1.7,0,2.6,1.9,1.9,'#F59A3C'],[-.9,3.6,0,.7,.6,.6,'#F59A3C'],[.9,3.6,0,.7,.6,.6,'#F59A3C'],[-.6,2.6,.95,.3,.45,.1,INK],[.6,2.6,.95,.3,.45,.1,INK],[0,2.2,.95,.4,.25,.15,'#FF7FA3'],[1.2,.2,-.6,.5,2,.5,'#D9791F'],[-1.2,1.1,.2,.5,1.4,.5,'#F59A3C']],
   hammer: [[0,0,0,4.6,.5,2.6,'#6B432A'],[-.3,.5,0,.6,2.9,.6,'#A86B3C'],[-.2,3.2,0,2.6,1,1.1,'#8E97A6'],[1.4,3.05,0,.6,1.3,1.4,'#6F7887'],[1.5,.5,.6,.35,.9,.35,'#C3CAD6'],[1.5,1.4,.6,.6,.15,.6,'#C3CAD6']],
+  neon: [[0,0,0,2.2,.3,1.4,'#9AA3B2',1],[0,.3,0,.6,.5,.4,'#9AA3B2'],[0,.8,0,4.6,3.1,.4,INK],[0,3.65,.22,4.6,.25,.2,'#FF3DB8'],[0,.8,.22,4.6,.25,.2,'#22D3EE'],[-2.18,1.05,.22,.25,2.6,.2,'#C13BE8'],[2.18,1.05,.22,.25,2.6,.2,YELLOW],[-1.3,1.3,.22,.4,.8,.2,'#FF3DB8'],[-.65,1.3,.22,.4,1.7,.2,ORANGE],[0,1.3,.22,.4,1.1,.2,YELLOW],[.65,1.3,.22,.4,2,.2,'#5DE07A'],[1.3,1.3,.22,.4,1.4,.2,'#22D3EE']],
   note: [[0,0,0,2.4,.4,1.2,'#C3CAD6',1],[0,.4,0,2.8,3.6,.5,'#F2C230'],[0,3.5,.27,2.8,.5,.1,INK],[-.2,2.8,.27,1.8,.22,.1,INK],[-.2,2.2,.27,1.8,.22,.1,INK],[-.5,1.6,.27,1.2,.22,.1,INK],[1.8,.4,.5,.6,.6,.6,ORANGE]],
 };
 const stack = a => [[0,0,0,2.4,.9,1.6,a],[.3,.9,0,1.8,.9,1.6,'#FFFFFF'],[-.1,1.8,0,1.6,.9,1.2,a,1]];
@@ -219,11 +226,14 @@ void main(){
 function makeQuad() { return program(`
 uniform mat4 VP; uniform vec3 O,U,V; uniform vec4 R; out vec2 q,t; out vec3 P;
 void main(){ q=vec2(gl_VertexID&1,gl_VertexID>>1); t=R.xy+q*R.zw; P=O+U*q.x+V*q.y; gl_Position=VP*vec4(P,1.); }`, FOG + `
-in vec2 q,t; in vec3 P; uniform sampler2D T; uniform int M; uniform vec4 K; uniform vec3 E; out vec4 o;
+in vec2 q,t; in vec3 P; uniform sampler2D T,S; uniform float X; uniform int M; uniform vec4 K; uniform vec3 E; out vec4 o;
 void main(){ float d=length(E-P);
   if(M==1){ float r=length(q-.5)*2.; o=vec4(K.rgb,K.a*pow(max(1.-r,0.),1.6)*exp(-d*d/3600.)); return; }
   if(M==2){ vec4 c=texture(T,t); o=vec4(fog(c.rgb,d),c.a); return; }
-  vec3 c=M==3?K.rgb:mix(K.rgb,texture(T,t).rgb,K.a);
+  float x=t.x+X, way=X<0.?-1.:1., over=step(.5,abs(x-.5));
+  vec3 was=texture(T,vec2(x,t.y)).rgb, now=texture(S,vec2(x-way,t.y)).rgb, pic=X==0.?was:mix(was,now,over);
+  if(X!=0.) pic+=.5*smoothstep(.02,.0,min(abs(x),abs(x-1.)));
+  vec3 c=M==3?K.rgb:mix(K.rgb,pic,K.a);
   float g=q.x+q.y*.45, s=dot(E-P,vec3(.09,0.,.09)); g=fract(g*.6+s);
   float sheen=.13*smoothstep(.0,.04,g)*smoothstep(.2,.16,g)+.07*smoothstep(.23,.25,g)*smoothstep(.31,.29,g);
   vec2 b=min(q,1.-q)*vec2(1.6,1.); sheen+=.22*(1.-smoothstep(.0,.014,min(b.x,b.y)));
@@ -309,7 +319,11 @@ function solidPass(VP, eye, flip, withFloor) {
   draw(V.body, B); draw(V.leg, mul(B, swing(-.15, .57, a))); draw(V.leg, mul(B, swing(.15, .57, -a))); draw(V.arm, mul(B, swing(-.4, 1.18, -a))); draw(V.arm, mul(B, swing(.4, 1.18, a)));
   gl.useProgram(quad.p); gl.bindVertexArray(G.empty); gl.uniformMatrix4fv(quad.u.VP, false, VP); gl.uniform3fv(quad.u.E, eye);
   const q = (mode, o, u, v, k, tex, r = [0, 0, 1, 1]) => { gl.uniform1i(quad.u.M, mode); gl.uniform3fv(quad.u.O, o); gl.uniform3fv(quad.u.U, u); gl.uniform3fv(quad.u.V, v); gl.uniform4fv(quad.u.K, k); gl.uniform4fv(quad.u.R, r); gl.bindTexture(gl.TEXTURE_2D, tex || G.blank); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
-  stops.forEach(t => { if (!t.end) q(0, t.o, t.u, t.v, [...rgb(t.g.accent).map(v => v / 255), t.tex ? 1 : 0], t.tex); });
+  stops.forEach(t => { if (t.end) return;
+    const e = t.slide < 1 ? t.slide * t.slide * (3 - 2 * t.slide) : 0; gl.uniform1f(quad.u.X, e * t.dir || 0);
+    if (e) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, t.to); gl.activeTexture(gl.TEXTURE0); }
+    q(0, t.o, t.u, t.v, [...rgb(t.g.accent).map(v => v / 255), t.tex ? 1 : 0], t.tex); });
+  gl.uniform1f(quad.u.X, 0);
   gl.enable(gl.BLEND); gl.depthMask(false);
   stops.forEach((t, i) => {
     const r = [0, 1 - (i + 1) / stops.length, 1, 1 / stops.length];
@@ -358,12 +372,38 @@ function pictures() { // fetched as you get near them, not all at once
   for (const t of stops) if (!t.end && !t.asked && abs(t.z - cam.p[2]) < 36) { t.asked = true; const im = new Image(); im.onload = () => { t.tex = texture(im); wake(); }; im.src = t.g.img; }
 }
 
+/* ---------- closer look: the other pictures slide through the same frame ---------- */
+function shot(t, k, dir) {
+  const all = picturesOf(t.g), n = all.length; k = (k + n) % n; if (t.end || !t.tex || k === (t.k || 0) || t.slide < 1) return;
+  const from = t.k || 0; t.dir = dir || sign(k - from); t.k = k; t.main ||= t.tex;
+  const begin = tex => { if (t.k !== k) { if (tex !== t.main) gl.deleteTexture(tex); return; } t.to = tex; t.slide = still.matches ? .999 : .001; wake(); };
+  if (!k) return begin(t.main);
+  const im = new Image(); im.onload = () => begin(texture(im)); im.onerror = () => { if (t.k === k) { t.k = from; wake(); } }; im.src = all[k][0]; wake();
+}
+function slides(dt) {
+  let busy = false;
+  for (const t of stops) {
+    if (t.slide < 1) { t.slide += dt / .4; busy = true; if (t.slide >= 1) { if (t.tex !== t.main) gl.deleteTexture(t.tex); t.tex = t.to; t.to = null; } }
+    else if (t.k && !(focus && stops[near] === t)) { shot(t, 0, -1); busy = true; }   // put the first picture back when you walk off
+  }
+  return busy;
+}
+const flick = d => shot(stops[near], (stops[near].k || 0) + d, d);
+function arrows() { // keep the two buttons on the edges of the frame
+  const on = focus && !!stops[near].g.shots; for (const [id, q] of [['shotPrev', 0], ['shotNext', 1]]) {
+    const b = $(id); b.hidden = !on; if (!on) continue;
+    const t = stops[near], d = [0, 1, 2].map(i => t.o[i] + t.u[i] * q + t.v[i] * .5 - cam.p[i]), dot = v => d[0] * v[0] + d[1] * v[1] + d[2] * v[2], w = dot(view.f);
+    const x = (dot(view.r) * view.k / view.a / w + 1) / 2 * innerWidth, y = (1 - dot(view.u) * view.k / w) / 2 * innerHeight;
+    b.style.transform = `translate(${clamp(x - 24, 8, innerWidth - 56)}px,${clamp(y - 24, 70, innerHeight - 120)}px)`;
+  }
+}
+
 /* ---------- frame loop: runs only while something is changing ---------- */
 function frame(now) {
   raf = 0; const gap = now - last, dt = clamp(gap / 1000, .001, .05); last = now;
-  const go = step(dt), move = camera(dt); pictures(); draw(); plaque();
+  const go = step(dt), move = camera(dt), busy = slides(dt); pictures(); draw(); plaque(); arrows();
   slow = gap > 26 && gap < 200 ? slow + 1 : max(0, slow - 1); if (slow > 30 && scale > .5) { scale *= .8; slow = 0; resize(); }
-  if (go || path.length || move > .002 || me.amp > .01 || (aim !== null && (abs(wrap(stops[aim].face - me.h)) > .01 || (stops[aim].end && abs(wrap(-.34 - cam.yaw)) > .01)))) raf = requestAnimationFrame(frame);
+  if (go || busy || path.length || move > .002 || me.amp > .01 || (aim !== null && (abs(wrap(stops[aim].face - me.h)) > .01 || (stops[aim].end && abs(wrap(-.34 - cam.yaw)) > .01)))) raf = requestAnimationFrame(frame);
 }
 function resize() {
   const w = innerWidth, h = innerHeight, d = min(devicePixelRatio || 1, 2) * scale;
@@ -373,13 +413,15 @@ function resize() {
 /* ---------- plaque and tour ---------- */
 let shown = null;
 function plaque() {
-  const key = near + '|' + focus; if (key === shown) return; const fresh = !shown || shown.split('|')[0] !== String(near); shown = key;
+  const k = near < 0 ? 0 : stops[near].k || 0, key = near + '|' + focus + '|' + k; if (key === shown) return; const fresh = !shown || shown.split('|')[0] !== String(near); shown = key;
   $('plaque').hidden = near < 0; $('count').textContent = `${near < 0 ? '–' : near + 1} / ${stops.length}`;
   if (near < 0) return;
   const { g, end } = stops[near]; $('pLook').hidden = !!end; $('pLook').textContent = focus ? 'STEP BACK' : 'LOOK CLOSER';
+  $('plaque').classList.toggle('zoom', focus); $('shots').hidden = !(focus && g.shots); $('pLine').textContent = focus && k ? picturesOf(g)[k][1] : g.line;
+  if (focus && g.shots) { if ($('shots').dataset.of !== g.title) { $('shots').dataset.of = g.title; thumbs(g, $('shots'), i => shot(stops[near], i)); } press($('shots'), k); }
   if (!fresh) return;
-  $('plaque').style.setProperty('--accent', g.accent); $('pMeta').textContent = metaOf(g); $('pTitle').textContent = g.title; $('pLine').textContent = g.line;
-  $('pPlay').hidden = !g.play; if (g.play) $('pPlay').href = g.play; $('pCode').href = g.code; $('pCode').textContent = end ? 'OPEN MY GITHUB' : 'SEE THE CODE';
+  $('plaque').style.setProperty('--accent', g.accent); $('pMeta').textContent = metaOf(g); $('pTitle').textContent = g.title;
+  $('pPlay').hidden = !g.play; if (g.play) $('pPlay').href = g.play; $('pCode').hidden = !g.code; if (g.code) $('pCode').href = g.code; $('pCode').textContent = end ? 'OPEN MY GITHUB' : 'SEE THE CODE';
 }
 const toggleFocus = () => { if (near >= 0 && !stops[near].end) { focus = !focus; look = 0; wake(); } };
 let at = -1;
@@ -401,19 +443,21 @@ canvas.addEventListener('pointerdown', e => { if (e.button) return; grab = { x: 
 canvas.addEventListener('pointermove', e => {
   if (!grab) { const h = e.pointerType === 'mouse' && pick(e.clientX, e.clientY); canvas.classList.toggle('over', !!h && h.stop !== undefined); return; }
   if (!grab.drag && hypot(e.clientX - grab.x, e.clientY - grab.y) < 7) return;
-  grab.drag = true; focus = false;
+  grab.drag = true; if (focus) return; // a sideways swipe changes the picture
   look = clamp(look - (e.clientX - grab.px) * .005, -PI, PI); cam.pitch = clamp(cam.pitch + (e.clientY - grab.py) * .003, .02, .6); grab.px = e.clientX; grab.py = e.clientY; wake();
 });
 canvas.addEventListener('pointerup', e => {
   const g = grab; grab = null; if (!g) return;
+  if (g.drag && focus) { const dx = e.clientX - g.x; if (abs(dx) > 40) flick(dx < 0 ? 1 : -1); return; }
   if (g.drag) { cam.yaw += look; look = 0; return; }
   const h = pick(e.clientX, e.clientY); if (!h) return;
-  if (h.stop !== undefined) { if (h.stop === near && !path.length) toggleFocus(); else goTo(h.stop); }
+  if (h.stop !== undefined) { if (h.stop === near && !path.length) { if (focus && stops[near].g.shots) flick(1); else toggleFocus(); } else goTo(h.stop); }
   else if (focus) toggleFocus(); else { path = [h.floor]; aim = null; stuck = 0; wake(); }
 });
 canvas.addEventListener('pointercancel', () => { grab = null; });
 addEventListener('keydown', e => {
   if (!hall || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (focus && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { e.preventDefault(); flick(e.code === 'ArrowLeft' ? -1 : 1); return; }
   const k = KEYS[e.code]; if (k) { e.preventDefault(); keys.add(k); wake(); return; }
   if (e.code === 'Escape' && focus) toggleFocus();
   if ((e.code === 'Enter' || e.code === 'KeyE') && !e.target.closest('a,button')) { e.preventDefault(); toggleFocus(); }
@@ -421,7 +465,7 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => keys.delete(KEYS[e.code]));
 addEventListener('blur', () => keys.clear());
 addEventListener('resize', resize);
-$('prev').onclick = () => tour(-1); $('next').onclick = () => tour(1); $('pLook').onclick = toggleFocus;
+$('prev').onclick = () => tour(-1); $('next').onclick = () => tour(1); $('pLook').onclick = toggleFocus; $('shotPrev').onclick = () => flick(-1); $('shotNext').onclick = () => flick(1);
 
 /* ---------- switching between the hall and the list ---------- */
 function show(on) {
@@ -436,6 +480,7 @@ function start() {
   G = { solid: makeSolid(), quad: makeQuad(), hall: buildHall(), floor: floorMesh.upload(), visitor: buildVisitor(), empty: gl.createVertexArray(), blank: gl.createTexture() };
   gl.bindTexture(gl.TEXTURE_2D, G.blank); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
   gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(.945, .962, .984, 1);
+  gl.useProgram(G.quad.p); gl.uniform1i(G.quad.u.S, 1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, G.blank); gl.activeTexture(gl.TEXTURE0);
   signs(); Promise.all(['40px "Archivo Black"', '40px "Permanent Marker"'].map(f => document.fonts.load(f))).then(() => { signs(); wake(); }, () => {});
   $('hint').textContent = touch ? 'Tap the floor to walk. Drag to look around. Tap a picture to go to it.' : 'Walk with W A S D or the arrow keys. Drag to look around. Click a picture to go to it.';
 }

@@ -19,6 +19,7 @@ My portfolio, made to look like a zine. Bet play money on moments from my life, 
 | Look around | Drag | Drag |
 | Go to a picture | Click it | Tap it |
 | Look closer or step back | E or Enter | Look closer button |
+| See more pictures, up close | Left and right arrows, or click the picture | Swipe or tap the picture |
 | Take the tour | Prev and Next | Prev and Next |
 | See a plain page instead | List | List |
 
@@ -31,7 +32,7 @@ My portfolio, made to look like a zine. Bet play money on moments from my life, 
 ## Add a game
 
 1. Put a 768x480 WebP in `images/games/`.
-2. Add an entry to `assets/games.js`. The hall grows to fit, and the list updates too.
+2. Add an entry to `assets/games.js`. Extra pictures go in its `shots`. The hall grows to fit, and the list updates too.
 
 ## Run locally
 

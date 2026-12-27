@@ -32,6 +32,12 @@
 .plaque p{margin:0;font-size:16px;line-height:1.45}
 .plaque .meta,.item .meta{font-size:13px;font-weight:600;color:var(--muted)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.shots{display:flex;gap:8px}
+.shots button{flex:0 1 72px;min-width:0;padding:0;border:2px solid var(--ink);background:var(--slot);cursor:pointer;opacity:.6;transition:opacity .15s}
+.shots button:hover,.shots button[aria-pressed="true"]{opacity:1}
+.shots button[aria-pressed="true"]{box-shadow:0 4px 0 var(--accent,var(--hot))}
+.shots img,.item .shots img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border:none}
+.flick{position:fixed;z-index:2;left:0;top:0;width:48px;min-height:48px;padding:0!important;font-size:20px!important}
 .go{background:var(--hot)}
 .list{max-width:1100px;margin:0 auto;padding:96px 24px 80px;display:flex;flex-direction:column;gap:40px}
 .items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:44px 32px}
@@ -50,12 +56,14 @@ body:not(.hall) .hud-l,body:not(.hall) .hud-r{position:absolute}
   .hud .marker-link{font-size:17px}
   .chip{padding:0 11px;font-size:12px}
   .hint{left:14px;font-size:13px;max-width:150px}
+  .acts{gap:8px}.plaque .chip{padding:0 9px}.zoom .meta{display:none}
   .plaque{padding:14px 16px;gap:6px}.plaque h2{font-size:20px}.plaque p{font-size:15px}
 }
 @media (max-width:380px){.hud-r a{display:none}}
 @media (max-height:480px){
   .plaque{padding:10px 14px;gap:4px;bottom:12px;left:14px;right:auto;margin:0;transform:none;width:min(440px,calc(100vw - 260px));min-width:0}
-  .plaque h2{font-size:18px}.plaque p{font-size:14px}.hint{display:none}
+  .plaque h2{font-size:18px}.plaque p{font-size:14px}.hint,.zoom .meta{display:none}
+  .shots button{flex-basis:52px}
 }
 </style>
 </head>
@@ -72,12 +80,15 @@ body:not(.hall) .hud-l,body:not(.hall) .hud-r{position:absolute}
       <span class="meta" id="pMeta"></span>
       <h2 id="pTitle"></h2>
       <p id="pLine"></p>
+      <div class="shots" id="shots" role="group" aria-label="Pictures" hidden></div>
       <div class="acts">
         <a class="chip go" id="pPlay" target="_blank" rel="noopener">PLAY IT</a>
         <a class="chip" id="pCode" target="_blank" rel="noopener">SEE THE CODE</a>
         <button type="button" class="chip" id="pLook">LOOK CLOSER</button>
       </div>
     </section>
+    <button type="button" class="chip flick" id="shotPrev" aria-label="Previous picture" hidden>←</button>
+    <button type="button" class="chip flick" id="shotNext" aria-label="Next picture" hidden>→</button>
     <p class="hud hint" id="hint"></p>
     <nav class="hud tour" aria-label="Tour"><button type="button" class="chip" id="prev">PREV</button><output id="count"></output><button type="button" class="chip" id="next">NEXT</button></nav>
   </div>
