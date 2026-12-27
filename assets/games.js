@@ -1,0 +1,53 @@
+// Everything on show in games.html. Add an entry and the hall grows to fit it.
+// `model` picks the brick sculpture (see MODELS in museum.js); leave it out for a plain stack.
+// Leave out `play` if there is nothing to open in a browser yet.
+const GITHUB = 'https://github.com/TinyTrex02';
+const play = repo => `https://tinytrex02.github.io/${repo}/`;
+const code = repo => `${GITHUB}/${repo}`;
+
+const GAMES = [
+  { title: 'Slow Miles', model: 'bike', accent: '#F08FB0', img: 'images/games/slow-miles.webp',
+    alt: 'Riding a motorbike past pink cherry trees',
+    line: 'A calm motorbike ride through seven climates while someone reads you a story.',
+    how: 'Keyboard', play: play('slow-miles'), code: code('slow-miles') },
+  { title: 'Brick Rally', model: 'paddle', accent: '#2B50E0', img: 'images/games/brick-rally.webp',
+    alt: 'A toy-brick player smashing a table tennis ball in a full stadium',
+    line: 'Table tennis with your real arm. Swing at the webcam to rally, smash and spin.',
+    how: 'Webcam or mouse', play: play('brick-rally'), code: code('brick-rally') },
+  { title: 'Red Snow Ronin', model: 'torii', accent: '#D8322A', img: 'images/games/red-snow-ronin.webp',
+    alt: 'A samurai running towards a festival dragon in the snow',
+    line: 'A samurai endless runner. Outrun bandits, throw shuriken combos and ride a dragon.',
+    how: 'Keyboard or phone', play: play('red-snow-ronin'), code: code('red-snow-ronin') },
+  { title: 'Origami vs. the Rain', model: 'crane', accent: '#4C86F0', img: 'images/games/origami-vs-the-rain.webp',
+    alt: 'A paper crane facing a rain ghost on a windowsill',
+    line: 'You are a paper crane. A rain ghost would like you to be pulp.',
+    how: 'Keyboard or drag', play: play('origami-vs-the-rain'), code: code('origami-vs-the-rain') },
+  { title: 'Headway', model: 'car', accent: '#FF5A2A', img: 'images/games/headway.webp',
+    alt: 'View from the driver’s seat on a highway at sunset',
+    line: 'Drive down a highway by tilting your head. Open your mouth to honk.',
+    how: 'Webcam', note: 'Swearing', play: play('headway'), code: code('headway') },
+  { title: 'Dead Load', model: 'robot', accent: '#4F7A6B', img: 'images/games/dead-load.webp',
+    alt: 'A courier sprinting down a wet alley away from a giant machine',
+    line: 'Run 500 metres down an alley with a very large machine right behind you.',
+    how: 'Keyboard', note: 'Gore', play: play('dead-load'), code: code('dead-load') },
+  { title: 'Pointer Season', model: 'hand', accent: '#5DB04A', img: 'images/games/pointer-season.webp',
+    alt: 'A cartoon hand pointing at signs in a green meadow',
+    line: 'A meadow shooting game where your finger is the gun. Flick it up to fire.',
+    how: 'Webcam or mouse', note: 'Runs from the code', code: code('pointer-season') },
+  { title: 'Marshmallow Mayhem', model: 'marshmallow', accent: '#F5A03C', img: 'images/games/marshmallow-mayhem.webp',
+    alt: 'A smiling marshmallow dodging hot skewers on a log',
+    line: 'You are a marshmallow. Dodge the skewers and make it to the graham cracker raft.',
+    how: 'Keyboard or drag', play: play('marshmallow-mayhem'), code: code('marshmallow-mayhem') },
+  { title: 'Pipsqueak', model: 'cat', accent: '#FF7FA3', img: 'images/games/pipsqueak.webp',
+    alt: 'An orange cartoon cat waving on a small desktop',
+    line: 'Turns a photo of a person or pet into a tiny animated visitor for your desktop.',
+    how: 'Computer or phone', kind: 'Toy', play: play('pipsqueak'), code: code('pipsqueak') },
+  { title: 'The Claim', model: 'hammer', accent: '#7A2A22', img: 'images/games/the-claim.webp',
+    alt: 'A man in a burlap mask holding a hammer across a table',
+    line: 'First-person horror. Your hand is strapped down, and there is a tool for each finger.',
+    how: 'Mouse or keyboard', note: '18+', play: play('the-claim'), code: code('the-claim') },
+  { title: 'SideNotes', model: 'note', accent: '#F2C230', img: 'images/games/sidenotes.webp',
+    alt: 'A small notes panel floating beside a document on a Mac',
+    line: 'A notes panel that lives at the side of your Mac’s screen and shrinks to a dot.',
+    how: 'Mac app', kind: 'App', code: code('SideNotes') },
+];

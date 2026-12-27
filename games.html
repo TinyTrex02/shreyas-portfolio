@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My games · Shreyas Ishaque</title>
+<meta name="description" content="Walk through a white brick museum of the games and small apps Shreyas Ishaque has made on the side.">
+<meta property="og:title" content="My games · Shreyas Ishaque">
+<meta property="og:description" content="A small brick museum of the games I’ve made on the side. Walk around, and play anything on the walls.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+[hidden]{display:none!important}
+.hall{overflow:hidden;background:#F1F5FA;overscroll-behavior:none}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+#view.over{cursor:pointer}
+.hud{position:fixed;z-index:2;display:flex;align-items:center;gap:10px}
+.hud-l{top:max(18px,env(safe-area-inset-top));left:20px;gap:18px}
+.hud-r{top:max(18px,env(safe-area-inset-top));right:20px}
+.hud .marker-link{padding:10px 0}
+.chip{font-family:var(--display);font-size:13px;line-height:1;min-height:44px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:var(--ink);border:2px solid var(--ink);cursor:pointer;text-decoration:none}
+.chip:hover{background:var(--yellow);color:var(--ink)}
+.tour{right:20px;bottom:max(20px,env(safe-area-inset-bottom));gap:0;background:#fff;border:2px solid var(--ink)}
+.tour .chip{border:none}
+.tour output{font-family:var(--body);font-weight:600;font-size:14px;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+.hint{left:20px;bottom:max(20px,env(safe-area-inset-bottom));margin:0;font-size:14px;font-weight:500;color:#39424F;max-width:210px;line-height:1.45;transition:opacity .5s;pointer-events:none}
+.hint.gone{opacity:0}
+.plaque{position:fixed;z-index:3;left:50%;bottom:max(20px,env(safe-area-inset-bottom));width:min(500px,calc(100vw - 560px));min-width:400px;transform:translateX(-50%);background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--accent,var(--ink));padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.plaque h2{margin:0;font-family:var(--display);font-weight:400;font-size:24px;line-height:1.1}
+.plaque p{margin:0;font-size:16px;line-height:1.45}
+.plaque .meta,.item .meta{font-size:13px;font-weight:600;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.go{background:var(--hot)}
+.list{max-width:1100px;margin:0 auto;padding:96px 24px 80px;display:flex;flex-direction:column;gap:40px}
+.items{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:44px 32px}
+.item{display:flex;flex-direction:column;gap:8px}
+.item img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;border:2px solid var(--ink);background:var(--slot)}
+.item h2{margin:4px 0 0;font-family:var(--display);font-weight:400;font-size:21px}
+.item p{margin:0;font-size:16px;line-height:1.5}
+.item .acts{margin-top:auto;padding-top:6px}
+body:not(.hall) .hud-l,body:not(.hall) .hud-r{position:absolute}
+@media (max-width:1000px){
+  .plaque{left:20px;right:20px;bottom:calc(max(20px,env(safe-area-inset-bottom)) + 62px);width:auto;min-width:0;max-width:520px;margin:0 auto;transform:none}
+}
+@media (max-width:600px){
+  .hud-l,.plaque{left:14px}.hud-r,.tour,.plaque{right:14px}
+  .hud-l{gap:12px}.hud-l .label{font-size:15px!important;padding:4px 8px}
+  .hud .marker-link{font-size:17px}
+  .chip{padding:0 11px;font-size:12px}
+  .hint{left:14px;font-size:13px;max-width:150px}
+  .plaque{padding:14px 16px;gap:6px}.plaque h2{font-size:20px}.plaque p{font-size:15px}
+}
+@media (max-width:380px){.hud-r a{display:none}}
+@media (max-height:480px){
+  .plaque{padding:10px 14px;gap:4px;bottom:12px;left:14px;right:auto;margin:0;transform:none;width:min(440px,calc(100vw - 260px));min-width:0}
+  .plaque h2{font-size:18px}.plaque p{font-size:14px}.hint{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hud hud-l"><a href="index.html" class="marker-link">← back</a><h1 class="label" style="font-size:20px;align-self:center;background:var(--yellow);transform:rotate(-1.5deg)">MY GAMES</h1></div>
+  <div class="hud hud-r"><button type="button" class="chip" id="toggle" hidden>LIST</button><a class="chip" href="https://github.com/TinyTrex02" target="_blank" rel="noopener">GITHUB</a></div>
+</header>
+
+<main>
+  <div id="museum" hidden>
+    <canvas id="view" tabindex="0" aria-label="A white brick museum with my games on the walls. Use the arrow keys to walk, or the Next button to go from one to the next. The List button shows the same things as a plain page."></canvas>
+    <section class="plaque" id="plaque" aria-live="polite" hidden>
+      <span class="meta" id="pMeta"></span>
+      <h2 id="pTitle"></h2>
+      <p id="pLine"></p>
+      <div class="acts">
+        <a class="chip go" id="pPlay" target="_blank" rel="noopener">PLAY IT</a>
+        <a class="chip" id="pCode" target="_blank" rel="noopener">SEE THE CODE</a>
+        <button type="button" class="chip" id="pLook">LOOK CLOSER</button>
+      </div>
+    </section>
+    <p class="hud hint" id="hint"></p>
+    <nav class="hud tour" aria-label="Tour"><button type="button" class="chip" id="prev">PREV</button><output id="count"></output><button type="button" class="chip" id="next">NEXT</button></nav>
+  </div>
+
+  <section class="list" id="list">
+    <p class="typed" style="margin:0;font-size:18px;max-width:600px">Games and small apps I’ve made on the side. Most of them open straight in your browser.</p>
+    <ul class="items" id="items"></ul>
+    <noscript><p class="typed">This page needs JavaScript. Everything on it is also <a href="https://github.com/TinyTrex02">on my GitHub</a>.</p></noscript>
+    <footer class="footer">© Shreyas Ishaque · made in Bangalore, Bath &amp; Bandra, mainly on my bed</footer>
+  </section>
+</main>
+
+<script src="assets/games.js"></script>
+<script src="assets/museum.js"></script>
+</body>
+</html>
