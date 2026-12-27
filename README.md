@@ -1,27 +1,56 @@
-# Shreyas Ishaque · personal site
+# Shreyas Ishaque: personal site
 
-A zine-style portfolio: plain HTML, CSS and JavaScript. No build step, so Vercel serves it as-is.
+My portfolio, made to look like a zine. Bet play money on moments from my life, flip through polaroids, and walk around a small brick museum of the games I've made.
 
-## Pages
+**See it here: [shreyas-portfolio-olive.vercel.app](https://shreyas-portfolio-olive.vercel.app)** (computer or phone)
 
-| File | What it is |
-|---|---|
-| `index.html` | Home: the zine |
-| `curve.html` | My journey as an (illustrative) equity curve, with a figure that jumps between points |
-| `desk.html` | Prediction-market game: bet on chapters of my life |
-| `built.html` | Flip polaroids from the Bangalore Thrifts years |
+![The home page, with my name in cut-out letters beside a taped polaroid](docs/screenshot.jpg)
 
-Every chapter of the journey lives in one file, `assets/chapters.js`. Add, remove or reorder entries there and the curve updates.
+| | |
+| --- | --- |
+| ![A toy-brick visitor in a white museum hall with games framed on the walls](docs/games.jpg) | ![Polaroid collages of the gym, skydiving and other parts of my life](docs/life.jpg) |
+| **My games:** walk the hall, and play what's on the walls. | **My life:** flip a polaroid to read the back. |
 
-## Adding photos
+## Museum controls
 
-1. Put images in `images/` (e.g. `images/me.jpg`).
-2. Replace a placeholder like `<div class="photo" ...>Your photo</div>` with
-   `<div class="photo" ...><img src="images/me.jpg" alt="Shreyas at his desk"></div>`.
+| Action | Keyboard and mouse | Phone |
+| --- | --- | --- |
+| Walk | W A S D or arrow keys, or click the floor | Tap the floor |
+| Look around | Drag | Drag |
+| Go to a picture | Click it | Tap it |
+| Look closer or step back | E or Enter | Look closer button |
+| Take the tour | Prev and Next | Prev and Next |
+| See a plain page instead | List | List |
+
+## How it works
+
+- **No build step:** plain HTML, CSS and JavaScript, so Vercel serves the files as they are.
+- **Museum:** drawn with WebGL2 and no libraries. It stops drawing when nothing moves, and pictures load as you get near them.
+- **Fallback:** a browser without WebGL2 gets the plain list.
+
+## Add a game
+
+1. Put a 768x480 WebP in `images/games/`.
+2. Add an entry to `assets/games.js`. The hall grows to fit, and the list updates too.
 
 ## Run locally
 
-```
+```sh
+git clone https://github.com/TinyTrex02/shreyas-portfolio.git
+cd shreyas-portfolio
 python3 -m http.server 8000
 ```
+
 Then open http://localhost:8000.
+
+## Code
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | Home page |
+| `life.html` | My life in polaroids |
+| `games.html` | Page for the museum and the list |
+| `assets/games.js` | The games: text, links and pictures |
+| `assets/museum.js` | The museum: hall, sculptures, walking and drawing |
+| `assets/chapters.js` | Every chapter of the journey on the home page |
+| `assets/style.css` | Shared styles |
