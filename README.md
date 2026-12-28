@@ -32,7 +32,7 @@ My portfolio, made to look like a zine. Bet play money on moments from my life, 
 ## Add a game
 
 1. Put a 768x480 WebP in `images/games/`.
-2. Add an entry to `assets/games.js`. Extra pictures go in its `shots`. The hall grows to fit, and the list updates too.
+2. Add an entry to `assets/games.js`. Extra pictures go in its `shots`. `wall` picks a side of the hall. The hall grows to fit, and the list updates too.
 
 ## Run locally
 
