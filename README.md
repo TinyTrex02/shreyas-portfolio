@@ -27,6 +27,7 @@ My portfolio, made to look like a zine. Bet play money on moments from my life, 
 
 - **No build step:** plain HTML, CSS and JavaScript, so Vercel serves the files as they are.
 - **Museum:** drawn with WebGL2 and no libraries. It stops drawing when nothing moves, and pictures load as you get near them.
+- **Endless hall:** the end mirror opens as you reach it. Walk through and you are back at the start.
 - **Fallback:** a browser without WebGL2 gets the plain list.
 
 ## Add a game

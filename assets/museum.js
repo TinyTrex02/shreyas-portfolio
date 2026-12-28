@@ -1,5 +1,5 @@
 // A small walkable brick museum in plain WebGL2: no libraries, no build step.
-// The hall is one baked mesh, reflections are the same mesh drawn flipped,
+// The hall is one baked mesh, reflections are the same mesh drawn flipped, the mirror at the end leads back to the start,
 // and nothing is drawn while nothing moves.
 (() => {
 'use strict';
@@ -38,14 +38,15 @@ const HW = 6, H = 6.6, BAY = 8, PW = 4.4, PH = 2.75, PY = 3.0;   // half width, 
 const hung = { left: 0, right: 0 }; // each piece takes the emptier wall unless it asks for one
 const slots = GAMES.map(g => { const w = g.wall || (hung.right < hung.left ? 'right' : 'left'); return [w === 'right' ? 1 : -1, hung[w]++]; });
 const ROWS = max(hung.left, hung.right), ZS = 9, rowZ = r => -6 - BAY * r, ZE = rowZ(ROWS - 1) - 9;
-const MIRROR = { w: 2.3, y0: 0.4, y1: 4.7 };
+const LOOP = ZS - ZE, START = 2.4;                               // through the mirror, the same hall begins again
+const MIRROR = { w: 2.3, y0: 0, y1: 4.7 };
 const stops = GAMES.map((g, i) => { // slide: 1 means the picture is at rest
   const s = slots[i][0], z = rowZ(slots[i][1]);
   // o/u/v: the picture's corner and edges. spot: where the visitor stands. n: out of the wall.
   return { g, s, z, n: [-s, 0], c: [s * (HW - .16), PY, z], o: [s * (HW - .16), PY - PH / 2, z - s * PW / 2], u: [0, 0, s * PW], v: [0, PH, 0],
     spot: [s * 3.1, z + 3.0], face: atan2(s * 2.9, 1.9), near: [s * 3.9, z], slide: 1, k: 0 };
 });
-stops.push({ end: true, g: { title: 'What should I build next?', line: 'This one is just a mirror for now. Everything else I’ve made, finished or not, is on my GitHub.', code: GITHUB, accent: '#2B50E0', kind: 'Empty frame' },
+stops.push({ end: true, g: { title: 'Walk into the mirror', line: 'It brings you out at the start, and the hall goes round again. Everything else I’ve made is on my GitHub.', code: GITHUB, accent: '#2B50E0', kind: 'Endless loop' },
   c: [0, 2.5, ZE], n: [0, 1], o: [-MIRROR.w, MIRROR.y0, ZE + .02], u: [MIRROR.w * 2, 0, 0], v: [0, MIRROR.y1 - MIRROR.y0, 0], spot: [0, ZE + 3.4], face: 0, near: [0, ZE + 3] });
 
 /* ---------- mesh building ---------- */
@@ -126,7 +127,7 @@ function buildHall() {
   m.face([[-HW, 0, ZS], [-HW, 0, ZE], [-HW, H, ZE], [-HW, H, ZS]], w, WALL); m.face([[HW, 0, ZE], [HW, 0, ZS], [HW, H, ZS], [HW, H, ZE]], w, WALL);
   m.face([[HW, 0, ZS], [-HW, 0, ZS], [-HW, H, ZS], [HW, H, ZS]], w, WALL);
   const M = MIRROR, end = (a, b, c, d) => m.face([[a, b, ZE], [c, b, ZE], [c, d, ZE], [a, d, ZE]], w, WALL);
-  end(-HW, 0, -M.w, H); end(M.w, 0, HW, H); end(-M.w, 0, M.w, M.y0); end(-M.w, M.y1, M.w, H);
+  end(-HW, 0, -M.w, H); end(M.w, 0, HW, H); end(-M.w, M.y1, M.w, H);
   // ceiling with a glowing skylight down the middle
   m.face([[-HW, H, ZE], [HW, H, ZE], [HW, H, ZS], [-HW, H, ZS]], w);
   m.face([[-2.4, H - .02, ZE], [2.4, H - .02, ZE], [2.4, H - .02, ZS], [-2.4, H - .02, ZS]], [255, 255, 255], GLOW);
@@ -164,8 +165,8 @@ function buildHall() {
     m.xf = null;
   }
   // mirror frame
-  for (const s of [-1, 1]) { m.box(s * (M.w + .15), M.y0 - .3, ZE + .15, .3, M.y1 - M.y0 + .6, .3, '#F2F7FF', CRYSTAL); for (const y of [M.y0 - .35, M.y1 - .1]) m.box(s * (M.w + .15), y, ZE + .22, .5, .45, .44, s < 0 ? ORANGE : BLUE); }
-  m.box(0, M.y0 - .3, ZE + .15, M.w * 2, .3, .3, '#F2F7FF', CRYSTAL); m.box(0, M.y1, ZE + .15, M.w * 2, .3, .3, '#F2F7FF', CRYSTAL);
+  for (const s of [-1, 1]) { m.box(s * (M.w + .15), 0, ZE + .15, .3, M.y1 + .3, .3, '#F2F7FF', CRYSTAL); for (const y of [0, M.y1 - .1]) m.box(s * (M.w + .15), y, ZE + .22, .5, .45, .44, s < 0 ? ORANGE : BLUE); }
+  m.box(0, M.y1, ZE + .15, M.w * 2, .3, .3, '#F2F7FF', CRYSTAL);
   // crystals growing in the corners, and in any empty bay
   const cluster = (x, z, k) => [[0, 0, .34, 2.3, .15, .1], [.5, .2, .24, 1.5, .4, .1], [-.45, .25, .22, 1.3, -.4, .2], [.1, .55, .2, 1, .05, .4], [-.2, -.45, .22, 1.6, -.2, -.3]]
     .forEach(([a, b, r, h, lx, lz], j) => m.shard(x + a * k, -.1, z + b * k, r * k, h * k, lx * k, lz * k, tints[j % 4]));
@@ -202,7 +203,11 @@ const program = (vs, fs) => {
   gl.linkProgram(p); const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); }
   return { p, u };
 };
-const FOG = 'const vec3 AIR=vec3(.945,.962,.984); vec3 fog(vec3 c,float d){return mix(AIR,c,exp(-d*d/3600.));}\n';
+const FOG = `const vec3 AIR=vec3(.945,.962,.984); vec3 fog(vec3 c,float d){return mix(AIR,c,exp(-d*d/3600.));}
+// the opening in the mirror: rim() is below zero inside it. I is the mirror's z and the radius: above zero keeps the inside, below zero the outside
+uniform vec2 I;
+float rim(vec2 p,float r){ p.y=abs(p.y)-2.2; float a=atan(p.y,p.x); return length(p)*(1.+.035*sin(a*5.+r*3.)+.02*sin(a*8.-r*5.))-r; }
+void cut(vec3 E,vec3 P){ if(I.y==0.) return; float e=rim(mix(E,P,(I.x-E.z)/(P.z-E.z)).xy,abs(I.y)); if(I.y>0.?e>0.:e<0.) discard; }\n`;
 
 function makeSolid() { return program(`
 layout(location=0) in vec3 a; layout(location=1) in vec3 n; layout(location=2) in vec4 c;
@@ -211,7 +216,7 @@ void main(){ vec4 w=W*vec4(a,1.); P=w.xyz; N=mat3(W)*n; C=c.rgb/255.; m=int(c.a+
 in vec3 P,N; flat in vec3 C; flat in int m; uniform vec3 E; uniform float A; out vec4 o;
 float seam(float x){ float w=fwidth(x)+.001; float d=abs(fract(x-.5)-.5); return (1.-smoothstep(0.,w*1.5,d-.004))*clamp(.16/w,0.,1.); }
 void main(){
-  vec3 n=normalize(N), V=normalize(E-P), c=C; float d=length(E-P), a=1.;
+  vec3 n=normalize(N), V=normalize(E-P), c=C; float d=length(E-P), a=1.; cut(E,P);
   if(m==5){ o=vec4(fog(c,d*.6),1.); return; }
   if(m==2){ float u=(abs(n.x)>.5?P.z:P.x)/1.6, v=P.y/.55, r=floor(v); c*=1.-.09*max(seam(v),seam(u+.5*mod(r,2.))); }
   float l=.875+.09*n.y+.12*max(dot(n,normalize(vec3(.35,.8,.45))),0.)+.05*abs(n.x);
@@ -230,7 +235,7 @@ function makeQuad() { return program(`
 uniform mat4 VP; uniform vec3 O,U,V; uniform vec4 R; out vec2 q,t; out vec3 P;
 void main(){ q=vec2(gl_VertexID&1,gl_VertexID>>1); t=R.xy+q*R.zw; P=O+U*q.x+V*q.y; gl_Position=VP*vec4(P,1.); }`, FOG + `
 in vec2 q,t; in vec3 P; uniform sampler2D T,S; uniform float X; uniform int M; uniform vec4 K; uniform vec3 E; out vec4 o;
-void main(){ float d=length(E-P);
+void main(){ float d=length(E-P); cut(E,P);
   if(M==1){ float r=length(q-.5)*2.; o=vec4(K.rgb,K.a*pow(max(1.-r,0.),1.6)*exp(-d*d/3600.)); return; }
   if(M==2){ vec4 c=texture(T,t); o=vec4(fog(c.rgb,d),c.a); return; }
   float x=t.x+X, way=X<0.?-1.:1., over=step(.5,abs(x-.5));
@@ -240,7 +245,9 @@ void main(){ float d=length(E-P);
   float g=q.x+q.y*.45, s=dot(E-P,vec3(.09,0.,.09)); g=fract(g*.6+s);
   float sheen=.13*smoothstep(.0,.04,g)*smoothstep(.2,.16,g)+.07*smoothstep(.23,.25,g)*smoothstep(.31,.29,g);
   vec2 b=min(q,1.-q)*vec2(1.6,1.); sheen+=.22*(1.-smoothstep(.0,.014,min(b.x,b.y)));
-  if(M==3){ o=vec4(K.rgb,K.a+sheen*.8); return; }
+  if(M==3){ o=vec4(K.rgb,K.a+sheen*.8); if(X>0.){ // X is the size of the opening: clear inside, a bright rainbow edge
+      float e=rim(P.xy,X), glow=exp(-abs(e)*9.); vec3 rain=.6+.4*cos(6.283*(atan(P.y-2.2,P.x)*.32+X*.3+vec3(0.,.33,.67)));
+      o=vec4(mix(K.rgb,mix(rain,vec3(1.),smoothstep(.5,1.,glow)),glow),max(e<0.?0.:o.a,glow)); } return; }
   o=vec4(fog(c+sheen,d),1.); }`); }
 
 /* ---------- 4x4 matrices, column-major ---------- */
@@ -251,16 +258,19 @@ const turn = (x, y, z, h) => [cos(h), 0, sin(h), 0, 0, 1, 0, 0, -sin(h), 0, cos(
 const swing = (x, y, a) => [1, 0, 0, 0, 0, cos(a), sin(a), 0, 0, -sin(a), cos(a), 0, x, y, 0, 1];
 
 /* ---------- state ---------- */
-const me = { x: 0, z: 2.4, h: 0, walk: 0, amp: 0 };
+const me = { x: 0, z: START, h: 0, walk: 0, amp: 0 };
 const cam = { yaw: 0, pitch: .2, p: [0, 5.2, 8.4], t: [0, 2.6, -8] };
 const keys = new Set();
-let near = -1, focus = false, path = [], aim = null, look = 0, raf = 0, last = 0, stuck = 0, scale = 1, slow = 0, hall = false, moved = 0;
+let near = -1, focus = false, path = [], aim = null, look = 0, raf = 0, last = 0, stuck = 0, scale = 1, slow = 0, hall = false, moved = 0, thru = null;
 let G, view = { f: [0, 0, -1], r: [1, 0, 0], u: [0, 1, 0], k: 1, a: 1 };
 const wake = () => { if (!raf && hall) { last = performance.now(); raf = requestAnimationFrame(frame); } };
 
 /* ---------- walking ---------- */
 const KEYS = { KeyW: 'f', ArrowUp: 'f', KeyS: 'b', ArrowDown: 'b', KeyA: 'l', ArrowLeft: 'l', KeyD: 'r', ArrowRight: 'r' };
+function enter(then = -1) { thru = { then }; at = then; path = []; aim = null; focus = false; stuck = 0; wake(); } // into the mirror, then on to a stop if one is given
+const opening = () => { const k = clamp((3.2 - hypot(max(abs(me.x) - 1.5, 0), max(me.z - ZE, 0))) / 1.8, 0, 1); return 3.7 * k * k * (3 - 2 * k); }; // radius, 3.7 covers the whole mirror
 function goTo(i) {
+  if (thru) { thru.then = i; return; }
   const t = stops[i], [x, z] = t.spot, dz = z - me.z, lane = clamp(me.x, -1.2, 1.2);
   path = abs(dz) > 3.5 ? [[lane, me.z + sign(dz) * min(2, abs(dz) / 3)], [clamp(x, -1.2, 1.2), z - sign(dz) * 1.6], [x, z]] : [[x, z]];
   aim = i; focus = false; look = 0; stuck = 0; wake();
@@ -268,7 +278,11 @@ function goTo(i) {
 function step(dt) {
   const f = keys.has('f') - keys.has('b'), s = keys.has('r') - keys.has('l');
   let go = 0, want = me.h;
-  if (f || s) {
+  if (thru) { // the mirror does the walking until you are out the other side
+    look *= exp(-6 * dt); cam.yaw = wrap(cam.yaw) * exp(-5 * dt); moved += dt;
+    want = abs(me.x) > 1.6 && me.z > ZE && me.z < ZE + 2 ? -sign(me.x) * PI / 2 : atan2(-me.x, 1.5);
+    if (me.z > (thru.out ? START : START - LOOP)) go = 5.2; else want = 0;
+  } else if (f || s) {
     path = []; aim = null; focus = false; look *= exp(-4 * dt); moved += dt;
     cam.yaw += s * 1.6 * dt * (f < 0 ? -1 : 1); want = cam.yaw + atan2(s, f); go = 4.3;
   } else if (path.length) {
@@ -281,13 +295,14 @@ function step(dt) {
   const ox = me.x, oz = me.z;
   if (go) { me.x += sin(want) * go * dt; me.z -= cos(want) * go * dt; }
   for (const [x, z, r] of solids) { const dx = me.x - x, dz = me.z - z, d = hypot(dx, dz); if (d < r && d > .001) { me.x = x + dx / d * r; me.z = z + dz / d * r; } }
-  me.x = clamp(me.x, -5.1, 5.1); me.z = clamp(me.z, ZE + .9, ZS - 1.2);
+  me.x = clamp(me.x, -5.1, 5.1); if (!thru) { if (me.z < ZE + 1.1 && abs(me.x) < 1.7 && go && cos(want) > .3) enter(); else me.z = clamp(me.z, ZE + .9, ZS - 1.2); }
   const real = hypot(me.x - ox, me.z - oz); if (path.length) stuck = real < go * dt * .2 ? stuck + dt : 0;
   me.walk += real * 3.4; me.amp += ((go ? .75 : 0) - me.amp) * (1 - exp(-12 * dt));
 
   let best = -1, bd = 3.3;
   stops.forEach((t, i) => { const d = hypot(me.x - t.near[0], me.z - t.near[1]); if (d < bd) { bd = d; best = i; } });
   if (aim !== null) best = path.length ? -1 : aim;
+  if (thru) best = -1;
   near = best;
   if (near < 0) focus = false;
   if (moved > 3 || near >= 0) $('hint').classList.add('gone');
@@ -305,22 +320,27 @@ function camera(dt) {
     const y = cam.yaw + look, d = view.a < .8 ? 5.4 : 4.7, q = cam.pitch;
     t = [me.x + sin(y) * 1.4, 1.9, me.z - cos(y) * 1.4];
     p = [clamp(me.x - sin(y) * d * cos(q), -HW + .9, HW - .9), 1.75 + d * sin(q), clamp(me.z + cos(y) * d * cos(q), ZE + .5, ZS - .4)];
+    if (thru) p = [clamp(p[0], -1.5, 1.5), min(p[1], 3.8), min(me.z + cos(y) * d * cos(q), thru.out ? ZS - .2 : 1e3)]; // fit through the frame
   }
   const e = still.matches ? 1 : 1 - exp(-(focus ? 4 : 6.5) * dt); let move = 0;
   for (let i = 0; i < 3; i++) { const a = (p[i] - cam.p[i]) * e, b = (t[i] - cam.t[i]) * e; cam.p[i] += a; cam.t[i] += b; move = max(move, abs(p[i] - cam.p[i]), abs(t[i] - cam.t[i])); }
+  if (thru && !thru.out && cam.p[2] < ZE - .2) { me.z += LOOP; cam.p[2] += LOOP; cam.t[2] += LOOP; thru.out = true; } // same view, one hall back
+  if (thru && thru.out && me.z <= START + .01) { const { then } = thru; thru = null; at = -1; if (then >= 0) goTo(then); }
   return move;
 }
 
 /* ---------- drawing ---------- */
-function solidPass(VP, eye, flip, withFloor) {
+function solidPass(VP, eye, flip, withFloor, iris = [0, 0], alone = false) {
   const { solid, quad } = G; gl.frontFace(flip ? gl.CW : gl.CCW);
-  gl.useProgram(solid.p); gl.uniformMatrix4fv(solid.u.VP, false, VP); gl.uniform3fv(solid.u.E, eye); gl.uniform1f(solid.u.A, 1);
+  gl.useProgram(solid.p); gl.uniformMatrix4fv(solid.u.VP, false, VP); gl.uniform3fv(solid.u.E, eye); gl.uniform1f(solid.u.A, 1); gl.uniform2fv(solid.u.I, iris);
   const draw = (mesh, w) => { gl.uniformMatrix4fv(solid.u.W, false, w); gl.bindVertexArray(mesh.vao); gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0); };
   if (withFloor) { gl.enable(gl.BLEND); draw(G.floor, ident); gl.disable(gl.BLEND); }
   draw(G.hall, ident);
+  if (!alone) {
   const a = sin(me.walk) * me.amp, bob = abs(cos(me.walk)) * me.amp * .06, B = turn(me.x, (abs(me.x) > 3.3 ? .1 : 0) + bob, me.z, me.h), V = G.visitor;
   draw(V.body, B); draw(V.leg, mul(B, swing(-.15, .57, a))); draw(V.leg, mul(B, swing(.15, .57, -a))); draw(V.arm, mul(B, swing(-.4, 1.18, -a))); draw(V.arm, mul(B, swing(.4, 1.18, a)));
-  gl.useProgram(quad.p); gl.bindVertexArray(G.empty); gl.uniformMatrix4fv(quad.u.VP, false, VP); gl.uniform3fv(quad.u.E, eye);
+  }
+  gl.useProgram(quad.p); gl.bindVertexArray(G.empty); gl.uniformMatrix4fv(quad.u.VP, false, VP); gl.uniform3fv(quad.u.E, eye); gl.uniform2fv(quad.u.I, iris);
   const q = (mode, o, u, v, k, tex, r = [0, 0, 1, 1]) => { gl.uniform1i(quad.u.M, mode); gl.uniform3fv(quad.u.O, o); gl.uniform3fv(quad.u.U, u); gl.uniform3fv(quad.u.V, v); gl.uniform4fv(quad.u.K, k); gl.uniform4fv(quad.u.R, r); gl.bindTexture(gl.TEXTURE_2D, tex || G.blank); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
   stops.forEach(t => { if (t.end) return;
     const e = t.slide < 1 ? t.slide * t.slide * (3 - 2 * t.slide) : 0; gl.uniform1f(quad.u.X, e * t.dir || 0);
@@ -337,9 +357,9 @@ function solidPass(VP, eye, flip, withFloor) {
   });
   if (!flip || withFloor) {
     const sh = (x, z, r, a) => q(1, [x - r, abs(x) > 3.3 ? .15 : .012, z + r], [r * 2, 0, 0], [0, 0, -r * 2], [.16, .2, .3, a]);
-    sh(me.x, me.z, .75, .6); for (const [x, z] of solids) sh(x, z, 1.25, .4);
+    if (!alone) sh(me.x, me.z, .75, .6); for (const [x, z] of solids) sh(x, z, 1.25, .4);
   }
-  if (!flip) q(3, stops.at(-1).o, stops.at(-1).u, stops.at(-1).v, [.86, .92, 1, .1]);
+  if (!flip) { gl.uniform1f(quad.u.X, alone ? 0 : opening()); q(3, stops.at(-1).o, stops.at(-1).u, stops.at(-1).v, [.86, .92, 1, .1]); }
   gl.depthMask(true); gl.disable(gl.BLEND);
 }
 function draw() {
@@ -351,8 +371,11 @@ function draw() {
   const P = [k / view.a, 0, 0, 0, 0, k, 0, 0, 0, 0, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0];
   const VP = mul(P, [r[0], u[0], -fw[0], 0, r[1], u[1], -fw[1], 0, r[2], u[2], -fw[2], 0, dot(r), dot(u), -dot(fw), 1]);
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-  if (pz - ZE < 34 && fw[2] < .4) solidPass(mul(VP, flipZ), [px, py, 2 * ZE - pz], true, true);  // the room in the end mirror
-  solidPass(mul(VP, flipY), [px, -py, pz], true, false);                                          // the room in the floor
+  const R = fw[2] < .4 ? opening() : 0, full = R > 3.69, iris = [ZS, full ? 0 : R], on = mul(VP, [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, -LOOP, 1]);
+  if (pz - ZE < 34 && fw[2] < .4 && !full) solidPass(mul(VP, flipZ), [px, py, 2 * ZE - pz], true, true, [ZE, -R]); // the room in the end mirror
+  if (R) solidPass(mul(on, flipY), [px, -py, pz + LOOP], true, false, iris, true);                                 // the next hall, in its floor
+  solidPass(mul(VP, flipY), [px, -py, pz], true, false);                                                           // the room in the floor
+  if (R) solidPass(on, [px, py, pz + LOOP], false, true, iris, true);                                              // the next hall
   solidPass(VP, cam.p, false, true);
 }
 
@@ -367,7 +390,7 @@ function texture(src) {
 function signs() {
   const w = 512, h = 64, c = el('canvas', { width: w, height: h * stops.length }), x = c.getContext('2d');
   x.textAlign = 'center'; x.textBaseline = 'middle';
-  stops.forEach((t, i) => { x.fillStyle = t.end ? '#2B50E0' : INK; let s = 40; const txt = t.end ? 'what’s next?' : t.g.title.toUpperCase();
+  stops.forEach((t, i) => { x.fillStyle = t.end ? '#2B50E0' : INK; let s = 40; const txt = t.end ? 'walk in' : t.g.title.toUpperCase();
     do x.font = t.end ? `${s}px "Permanent Marker"` : `${s}px "Archivo Black"`; while (x.measureText(txt).width > w - 20 && s-- > 12); x.fillText(txt, w / 2, i * h + h / 2); });
   if (G.signs) gl.deleteTexture(G.signs); G.signs = texture(c);
 }
@@ -406,7 +429,7 @@ function frame(now) {
   raf = 0; const gap = now - last, dt = clamp(gap / 1000, .001, .05); last = now;
   const go = step(dt), move = camera(dt), busy = slides(dt); pictures(); draw(); plaque(); arrows();
   slow = gap > 26 && gap < 200 ? slow + 1 : max(0, slow - 1); if (slow > 30 && scale > .5) { scale *= .8; slow = 0; resize(); }
-  if (go || busy || path.length || move > .002 || me.amp > .01 || (aim !== null && (abs(wrap(stops[aim].face - me.h)) > .01 || (stops[aim].end && abs(wrap(-.34 - cam.yaw)) > .01)))) raf = requestAnimationFrame(frame);
+  if (go || busy || thru || path.length || move > .002 || me.amp > .01 || (aim !== null && (abs(wrap(stops[aim].face - me.h)) > .01 || (stops[aim].end && abs(wrap(-.34 - cam.yaw)) > .01)))) raf = requestAnimationFrame(frame);
 }
 function resize() {
   const w = innerWidth, h = innerHeight, d = min(devicePixelRatio || 1, 2) * scale;
@@ -419,16 +442,16 @@ function plaque() {
   const k = near < 0 ? 0 : stops[near].k || 0, key = near + '|' + focus + '|' + k; if (key === shown) return; const fresh = !shown || shown.split('|')[0] !== String(near); shown = key;
   $('plaque').hidden = near < 0; $('count').textContent = `${near < 0 ? '–' : near + 1} / ${stops.length}`;
   if (near < 0) return;
-  const { g, end } = stops[near]; $('pLook').hidden = !!end; $('pLook').textContent = focus ? 'STEP BACK' : 'LOOK CLOSER';
+  const { g, end } = stops[near]; $('pLook').textContent = end ? 'WALK IN' : focus ? 'STEP BACK' : 'LOOK CLOSER';
   $('plaque').classList.toggle('zoom', focus); $('shots').hidden = !(focus && g.shots); $('pLine').textContent = focus && k ? picturesOf(g)[k][1] : g.line;
   if (focus && g.shots) { if ($('shots').dataset.of !== g.title) { $('shots').dataset.of = g.title; thumbs(g, $('shots'), i => shot(stops[near], i)); } press($('shots'), k); }
   if (!fresh) return;
   $('plaque').style.setProperty('--accent', g.accent); $('pMeta').textContent = metaOf(g); $('pTitle').textContent = g.title;
   $('pPlay').hidden = !g.play; if (g.play) $('pPlay').href = g.play; $('pCode').hidden = !g.code; if (g.code) $('pCode').href = g.code; $('pCode').textContent = end ? 'OPEN MY GITHUB' : 'SEE THE CODE';
 }
-const toggleFocus = () => { if (near >= 0 && !stops[near].end) { focus = !focus; look = 0; wake(); } };
+const toggleFocus = () => { if (near >= 0 && stops[near].end) enter(); else if (near >= 0) { focus = !focus; look = 0; wake(); } };
 let at = -1;
-const tour = d => { const from = aim ?? near; if (from >= 0) at = from; at = at < 0 ? (d > 0 ? 0 : stops.length - 1) : (at + d + stops.length) % stops.length; goTo(at); };
+const tour = d => { const from = aim ?? near; if (from >= 0) at = from; if (d > 0 && from === stops.length - 1) return enter(0); at = at < 0 ? (d > 0 ? 0 : stops.length - 1) : (at + d + stops.length) % stops.length; goTo(at); };
 
 /* ---------- input ---------- */
 function pick(ex, ey) { // what is under the pointer: a stop index, or a point on the floor
@@ -453,7 +476,7 @@ canvas.addEventListener('pointerup', e => {
   const g = grab; grab = null; if (!g) return;
   if (g.drag && focus) { const dx = e.clientX - g.x; if (abs(dx) > 40) flick(dx < 0 ? 1 : -1); return; }
   if (g.drag) { cam.yaw += look; look = 0; return; }
-  const h = pick(e.clientX, e.clientY); if (!h) return;
+  const h = pick(e.clientX, e.clientY); if (!h || thru) return;
   if (h.stop !== undefined) { if (h.stop === near && !path.length) { if (focus && stops[near].g.shots) flick(1); else toggleFocus(); } else goTo(h.stop); }
   else if (focus) toggleFocus(); else { path = [h.floor]; aim = null; stuck = 0; wake(); }
 });
