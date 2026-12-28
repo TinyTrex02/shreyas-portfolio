@@ -1,23 +1,34 @@
 // Everything on show in games.html. Add an entry and the hall grows to fit it.
+// They hang in this order: favourites first.
 // `model` picks the brick sculpture (see MODELS in museum.js); leave it out for a plain stack.
 // `shots` are the extra pictures in the closer look: [name, caption]. Slow Miles + 'errand' is
-// images/games/slow-miles-errand.webp. Four fit best.
+// images/games/slow-miles-errand.webp. Four or five fit best.
 // Leave out `code` for a private repo, and `play` if there is nothing to open in a browser yet.
 const GITHUB = 'https://github.com/TinyTrex02';
 const play = repo => `https://tinytrex02.github.io/${repo}/`;
 const code = repo => `${GITHUB}/${repo}`;
 
 const GAMES = [
+  { title: 'Headway', model: 'car', accent: '#FF5A2A', img: 'images/games/headway.webp',
+    alt: 'View from the driver’s seat on a highway at sunset',
+    shots: [['title', 'Tilt, lean, honk with your mouth.'], ['traffic', 'Billboards, traffic and a lot of opinions.'], ['warning', 'You may encounter strange obstacles.']],
+    line: 'Drive down a highway by tilting your head. Open your mouth to honk.',
+    how: 'Webcam or keyboard', note: 'Swearing', play: play('headway'), code: code('headway') },
+  { title: 'Music Light Show', model: 'neon', accent: '#C13BE8', img: 'images/games/music-light-show.webp',
+    alt: 'The control panel, with a live picture of the show, switches and a grid of scenes',
+    shots: [['neon-city', 'Neon city, with giant figures made of light.'], ['dream-city', 'Dream city, made of glowing dots.'], ['event-horizon', 'Event horizon, with lyrics as they’re sung.'], ['endless-house', 'Endless house. A drop twists the whole thing.'], ['ink-and-fog', 'Ink and fog, changing shape with the song.']],
+    line: 'Turns whatever is playing on your Mac into neon light, moving art and synced lyrics.',
+    how: 'Mac menu bar app', kind: 'App' },
+  { title: 'Brick Rally', model: 'paddle', accent: '#2B50E0', img: 'images/games/brick-rally.webp',
+    alt: 'A toy-brick player smashing a table tennis ball in a full stadium',
+    shots: [['timing', 'Swing when the two rings meet.'], ['win', 'Beaten opponents fall apart.'], ['friend', 'Play a friend, who moves how they really move.'], ['training', 'Teach it your own shots and serves.']],
+    line: 'Table tennis with your real arm. Swing at the webcam and play the computer or a friend.',
+    how: 'Webcam or mouse', play: play('brick-rally'), code: code('brick-rally') },
   { title: 'Slow Miles', model: 'bike', accent: '#F08FB0', img: 'images/games/slow-miles.webp',
     alt: 'Riding a motorbike past pink cherry trees',
     shots: [['fast-ride', 'Fast ride: night, rain and points for close passes.'], ['whitehorn-pass', 'Whitehorn Pass, where it always snows.'], ['lantern-coast', 'Lantern Coast. It’s always sunset here.'], ['errand', 'Pull over for Sumi and carry some tea.']],
     line: 'A calm motorbike ride through seven climates while someone reads you a story.',
     how: 'Keyboard', play: play('slow-miles'), code: code('slow-miles') },
-  { title: 'Brick Rally', model: 'paddle', accent: '#2B50E0', img: 'images/games/brick-rally.webp',
-    alt: 'A toy-brick player smashing a table tennis ball in a full stadium',
-    shots: [['timing', 'Swing when the two rings meet.'], ['win', 'Beaten opponents fall apart.'], ['opponents', 'Titan, the toughest of the four.']],
-    line: 'Table tennis with your real arm. Swing at the webcam to rally, smash and spin.',
-    how: 'Webcam or mouse', play: play('brick-rally'), code: code('brick-rally') },
   { title: 'Red Snow Ronin', model: 'torii', accent: '#D8322A', img: 'images/games/red-snow-ronin.webp',
     alt: 'A samurai running towards a festival dragon in the snow',
     shots: [['dragon-ride', 'Grab a pearl and fly over the city.'], ['duel', 'Type the numbers before he lunges.'], ['red-moon', 'Red Moon: smash through everything.'], ['title', 'Spend your coins on new robes.']],
@@ -28,11 +39,6 @@ const GAMES = [
     shots: [['title', 'The ghost, the jar and a wet windowsill.'], ['flood', 'It floods one side, so slip round the other.'], ['dodge', 'Soaked paper gets slower and heavier.']],
     line: 'You are a paper crane. A rain ghost would like you to be pulp.',
     how: 'Keyboard or drag', play: play('origami-vs-the-rain'), code: code('origami-vs-the-rain') },
-  { title: 'Headway', model: 'car', accent: '#FF5A2A', img: 'images/games/headway.webp',
-    alt: 'View from the driver’s seat on a highway at sunset',
-    shots: [['title', 'Tilt, lean, honk with your mouth.'], ['traffic', 'Billboards, traffic and a lot of opinions.'], ['warning', 'You may encounter strange obstacles.']],
-    line: 'Drive down a highway by tilting your head. Open your mouth to honk.',
-    how: 'Webcam or keyboard', note: 'Swearing', play: play('headway'), code: code('headway') },
   { title: 'Dead Load', model: 'robot', accent: '#4F7A6B', img: 'images/games/dead-load.webp',
     alt: 'A courier sprinting down a wet alley away from a giant machine',
     shots: [['warning', 'Orange on the ground means move.'], ['title', '500 metres to the gate.'], ['five-ton-tango', 'Five Ton Tango, the 2D game hiding inside.']],
@@ -63,9 +69,4 @@ const GAMES = [
     shots: [['themes', 'Grey or matte black.'], ['voice', 'Talk instead of typing.']],
     line: 'A notes panel that lives at the side of your Mac’s screen and shrinks to a dot.',
     how: 'Mac app', kind: 'App', code: code('SideNotes') },
-  { title: 'Music Light Show', model: 'neon', accent: '#C13BE8', img: 'images/games/music-light-show.webp',
-    alt: 'A wet city street of neon signs with giant figures drawn in light',
-    shots: [['dream-city', 'Dream city, made of glowing dots.'], ['event-horizon', 'Event horizon, with lyrics as they’re sung.'], ['endless-house', 'Endless house. A drop twists the whole thing.'], ['ink-and-fog', 'Ink and fog, changing shape with the song.']],
-    line: 'Turns whatever is playing on your Mac into neon light, moving art and synced lyrics.',
-    how: 'Mac menu bar app', kind: 'App' },
 ];
