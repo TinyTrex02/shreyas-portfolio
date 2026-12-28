@@ -29,16 +29,18 @@ if (!gl) return; // the list is already on the page
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 const touch = matchMedia('(pointer: coarse)').matches;
-const { sin, cos, abs, min, max, hypot, PI, atan2, tan, sign, floor, ceil, exp } = Math;
+const { sin, cos, abs, min, max, hypot, PI, atan2, tan, sign, floor, exp } = Math;
 const clamp = (v, a, b) => min(b, max(a, v));
 const wrap = a => atan2(sin(a), cos(a));
 
 /* ---------- layout ---------- */
 const HW = 6, H = 6.6, BAY = 8, PW = 4.4, PH = 2.75, PY = 3.0;   // half width, height, bay length, picture size and centre
-const ROWS = ceil(GAMES.length / 2), ZS = 9, rowZ = r => -6 - BAY * r, ZE = rowZ(ROWS - 1) - 9;
+const hung = { left: 0, right: 0 }; // each piece takes the emptier wall unless it asks for one
+const slots = GAMES.map(g => { const w = g.wall || (hung.right < hung.left ? 'right' : 'left'); return [w === 'right' ? 1 : -1, hung[w]++]; });
+const ROWS = max(hung.left, hung.right), ZS = 9, rowZ = r => -6 - BAY * r, ZE = rowZ(ROWS - 1) - 9;
 const MIRROR = { w: 2.3, y0: 0.4, y1: 4.7 };
 const stops = GAMES.map((g, i) => { // slide: 1 means the picture is at rest
-  const s = i % 2 ? 1 : -1, z = rowZ(i >> 1);
+  const s = slots[i][0], z = rowZ(slots[i][1]);
   // o/u/v: the picture's corner and edges. spot: where the visitor stands. n: out of the wall.
   return { g, s, z, n: [-s, 0], c: [s * (HW - .16), PY, z], o: [s * (HW - .16), PY - PH / 2, z - s * PW / 2], u: [0, 0, s * PW], v: [0, PH, 0],
     spot: [s * 3.1, z + 3.0], face: atan2(s * 2.9, 1.9), near: [s * 3.9, z], slide: 1, k: 0 };
@@ -112,6 +114,7 @@ const MODELS = {
   cat: [[0,0,0,1.8,1.7,1.4,'#F59A3C'],[0,.2,.7,1,1.1,.15,'#FFF3DF'],[0,1.7,0,2.6,1.9,1.9,'#F59A3C'],[-.9,3.6,0,.7,.6,.6,'#F59A3C'],[.9,3.6,0,.7,.6,.6,'#F59A3C'],[-.6,2.6,.95,.3,.45,.1,INK],[.6,2.6,.95,.3,.45,.1,INK],[0,2.2,.95,.4,.25,.15,'#FF7FA3'],[1.2,.2,-.6,.5,2,.5,'#D9791F'],[-1.2,1.1,.2,.5,1.4,.5,'#F59A3C']],
   hammer: [[0,0,0,4.6,.5,2.6,'#6B432A'],[-.3,.5,0,.6,2.9,.6,'#A86B3C'],[-.2,3.2,0,2.6,1,1.1,'#8E97A6'],[1.4,3.05,0,.6,1.3,1.4,'#6F7887'],[1.5,.5,.6,.35,.9,.35,'#C3CAD6'],[1.5,1.4,.6,.6,.15,.6,'#C3CAD6']],
   neon: [[0,0,0,2.2,.3,1.4,'#9AA3B2',1],[0,.3,0,.6,.5,.4,'#9AA3B2'],[0,.8,0,4.6,3.1,.4,INK],[0,3.65,.22,4.6,.25,.2,'#FF3DB8'],[0,.8,.22,4.6,.25,.2,'#22D3EE'],[-2.18,1.05,.22,.25,2.6,.2,'#C13BE8'],[2.18,1.05,.22,.25,2.6,.2,YELLOW],[-1.3,1.3,.22,.4,.8,.2,'#FF3DB8'],[-.65,1.3,.22,.4,1.7,.2,ORANGE],[0,1.3,.22,.4,1.1,.2,YELLOW],[.65,1.3,.22,.4,2,.2,'#5DE07A'],[1.3,1.3,.22,.4,1.4,.2,'#22D3EE']],
+  mic: [[0,0,0,2.6,.4,1.8,'#1F7A3D',1],[0,.4,0,.4,1.3,.4,'#9AA3B2'],[0,1.7,0,1.9,.3,.7,INK],[-.95,1.7,0,.25,1.5,.6,INK],[.95,1.7,0,.25,1.5,.6,INK],[0,2,0,1.3,1,1.2,'#4FD675'],[0,3,0,1.5,.25,1.4,INK],[0,3.25,0,1.4,1.3,1.3,'#C3CAD6',1],[0,3.6,.62,1.42,.14,.1,'#8E97A6'],[0,4,.62,1.42,.14,.1,'#8E97A6']],
   note: [[0,0,0,2.4,.4,1.2,'#C3CAD6',1],[0,.4,0,2.8,3.6,.5,'#F2C230'],[0,3.5,.27,2.8,.5,.1,INK],[-.2,2.8,.27,1.8,.22,.1,INK],[-.2,2.2,.27,1.8,.22,.1,INK],[-.5,1.6,.27,1.2,.22,.1,INK],[1.8,.4,.5,.6,.6,.6,ORANGE]],
 };
 const stack = a => [[0,0,0,2.4,.9,1.6,a],[.3,.9,0,1.8,.9,1.6,'#FFFFFF'],[-.1,1.8,0,1.6,.9,1.2,a,1]];
@@ -163,11 +166,11 @@ function buildHall() {
   // mirror frame
   for (const s of [-1, 1]) { m.box(s * (M.w + .15), M.y0 - .3, ZE + .15, .3, M.y1 - M.y0 + .6, .3, '#F2F7FF', CRYSTAL); for (const y of [M.y0 - .35, M.y1 - .1]) m.box(s * (M.w + .15), y, ZE + .22, .5, .45, .44, s < 0 ? ORANGE : BLUE); }
   m.box(0, M.y0 - .3, ZE + .15, M.w * 2, .3, .3, '#F2F7FF', CRYSTAL); m.box(0, M.y1, ZE + .15, M.w * 2, .3, .3, '#F2F7FF', CRYSTAL);
-  // crystals growing in the corners, and in the empty bay when there is an odd number of pieces
+  // crystals growing in the corners, and in any empty bay
   const cluster = (x, z, k) => [[0, 0, .34, 2.3, .15, .1], [.5, .2, .24, 1.5, .4, .1], [-.45, .25, .22, 1.3, -.4, .2], [.1, .55, .2, 1, .05, .4], [-.2, -.45, .22, 1.6, -.2, -.3]]
     .forEach(([a, b, r, h, lx, lz], j) => m.shard(x + a * k, -.1, z + b * k, r * k, h * k, lx * k, lz * k, tints[j % 4]));
   cluster(-4.6, ZE + 1.3, 1.15); cluster(4.6, ZE + 1.3, 1.15); solids.push([-4.6, ZE + 1.3, 1.3], [4.6, ZE + 1.3, 1.3]);
-  if (GAMES.length % 2) { const z = rowZ(ROWS - 1); cluster(4.9, z, 1.5); solids.push([4.9, z, 1.5]); }
+  for (const [s, n] of [[-1, hung.left], [1, hung.right]]) for (let r = n; r < ROWS; r++) { const z = rowZ(r); cluster(s * 4.9, z, 1.5); solids.push([s * 4.9, z, 1.5]); }
   // MY GAMES, in bricks, hanging over the entrance
   const F = { M: '1000111011101011000110001', Y: '1000101010001000010000100', G: '0111110000101111000101111', A: '0111010001111111000110001', E: '1111110000111101000011111', S: '1111110000111110000111111' };
   const word = 'MY GAMES', u = .14, wide = word.length * 6 - 4, gap = i => i > 2 ? 3 : 0, hues = [ORANGE, BLUE, '', YELLOW, ORANGE, BLUE, INK, YELLOW];
