@@ -70,9 +70,4 @@ const GAMES = [
     shots: [['bonfire', 'The Bonfire: skewers from every side.'], ['title', 'Three stages down the log.']],
     line: 'You are a marshmallow. Dodge the skewers and make it to the graham cracker raft.',
     how: 'Keyboard or drag', play: play('marshmallow-mayhem'), code: code('marshmallow-mayhem') },
-  { title: 'Dead Load', model: 'robot', accent: '#4F7A6B', img: 'images/games/dead-load.webp',
-    alt: 'A courier sprinting down a wet alley away from a giant machine',
-    shots: [['warning', 'Orange on the ground means move.'], ['title', '500 metres to the gate.'], ['five-ton-tango', 'Five Ton Tango, the 2D game hiding inside.']],
-    line: 'Run 500 metres down an alley with a very large machine right behind you.',
-    how: 'Keyboard', note: 'Gore', play: play('dead-load'), code: code('dead-load') },
 ];
