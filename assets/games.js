@@ -65,9 +65,4 @@ const GAMES = [
     shots: [['title', 'The ghost, the jar and a wet windowsill.'], ['flood', 'It floods one side, so slip round the other.'], ['dodge', 'Soaked paper gets slower and heavier.']],
     line: 'You are a paper crane. A rain ghost would like you to be pulp.',
     how: 'Keyboard or drag', play: play('origami-vs-the-rain'), code: code('origami-vs-the-rain') },
-  { title: 'Marshmallow Mayhem', model: 'marshmallow', accent: '#F5A03C', img: 'images/games/marshmallow-mayhem.webp',
-    alt: 'A smiling marshmallow dodging hot skewers on a log',
-    shots: [['bonfire', 'The Bonfire: skewers from every side.'], ['title', 'Three stages down the log.']],
-    line: 'You are a marshmallow. Dodge the skewers and make it to the graham cracker raft.',
-    how: 'Keyboard or drag', play: play('marshmallow-mayhem'), code: code('marshmallow-mayhem') },
 ];
