@@ -498,7 +498,7 @@ $('prev').onclick = () => tour(-1); $('next').onclick = () => tour(1); $('pLook'
 
 /* ---------- switching between the hall and the list ---------- */
 function show(on) {
-  hall = on; $('museum').hidden = !on; $('list').hidden = on; document.body.classList.toggle('hall', on); $('toggle').textContent = on ? 'LIST' : 'WALK AROUND';
+  hall = on; $('museum').hidden = !on; $('list').hidden = on; document.body.classList.toggle('hall', on); $('toggle').textContent = on ? 'LIST' : 'WALK';
   keys.clear(); if (on) { scrollTo(0, 0); if (!G) start(); resize(); } else { cancelAnimationFrame(raf); raf = 0; }
 }
 $('toggle').onclick = () => { const on = !hall; history.replaceState(null, '', on ? location.pathname : '#list'); show(on); };
