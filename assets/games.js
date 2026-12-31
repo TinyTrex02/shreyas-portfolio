@@ -30,7 +30,7 @@ const GAMES = [
     shots: [['resume', 'Stop whenever you like and pick it up later.'], ['timestamps', 'See when each line was said.']],
     line: 'Paste a video link, or a whole channel, and get the text. It all runs on your own Mac.',
     how: 'Chrome side panel on a Mac', kind: 'App', wall: 'right' },
-  { title: 'Saltwind Run', model: 'dragon', accent: '#5B4BC4', img: 'images/games/saltwind-run.webp',
+  { title: 'Eragon’s Edge', model: 'dragon', accent: '#5B4BC4', img: 'images/games/saltwind-run.webp',
     alt: 'A dragon and rider gliding over moonlit clouds under northern lights',
     shots: [['the-hollow', 'The Hollow. It follows you the whole way.'], ['wing-beat', 'Beat your wings to outrun it.'], ['race', 'Or race three rivals by daylight.'], ['ice-pass', 'Ice pass: frozen arches and pillars.']],
     line: 'Fly a dragon through a canyon, an ice pass and a sea of clouds. Outrun the dark, or race.',
