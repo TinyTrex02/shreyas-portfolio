@@ -28,6 +28,7 @@ My portfolio, made to look like a zine. Bet play money on moments from my life, 
 - **No build step:** plain HTML, CSS and JavaScript, so Vercel serves the files as they are.
 - **Museum:** drawn with WebGL2 and no libraries. It stops drawing when nothing moves, and pictures load as you get near them.
 - **Endless hall:** the end mirror opens as you reach it. Walk through and you are back at the start.
+- **Write to me:** the envelope opens a letter, and [Web3Forms](https://web3forms.com) emails it to me. If you copy this site, put your own key in `assets/write.js`.
 - **Fallback:** a browser without WebGL2 gets the plain list.
 
 ## Add a game
@@ -55,4 +56,5 @@ Then open http://localhost:8000.
 | `assets/games.js` | The games: text, links and pictures |
 | `assets/museum.js` | The museum: hall, sculptures, walking and drawing |
 | `assets/chapters.js` | Every chapter of the journey on the home page |
+| `assets/write.js` | The "write to me" envelope on every page |
 | `assets/style.css` | Shared styles |
