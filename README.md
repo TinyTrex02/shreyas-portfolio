@@ -1,6 +1,6 @@
 # Shreyas Ishaque: personal site
 
-My portfolio, made to look like a zine. Bet play money on moments from my life, flip through polaroids, and walk around a small brick museum of the games I've made.
+My portfolio, made to look like a zine. Bet play money on moments from my life, flip through polaroids, and walk around a small brick museum of my side quests, the games and apps I've made.
 
 **See it here: [shreyas-portfolio-olive.vercel.app](https://shreyas-portfolio-olive.vercel.app)** (computer or phone)
 
@@ -9,7 +9,7 @@ My portfolio, made to look like a zine. Bet play money on moments from my life, 
 | | |
 | --- | --- |
 | ![A toy-brick visitor in a white museum hall with games framed on the walls](docs/games.jpg) | ![Polaroid collages of the gym, skydiving and other parts of my life](docs/life.jpg) |
-| **My games:** walk the hall, and play what's on the walls. | **My life:** flip a polaroid to read the back. |
+| **Side quests:** walk the hall, and play what's on the walls. | **My life:** flip a polaroid to read the back. |
 
 ## Museum controls
 
